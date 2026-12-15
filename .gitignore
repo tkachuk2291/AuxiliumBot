@@ -1,0 +1,14 @@
+__pycache__/
+stack.env
+.env
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+
+# runtime data and local tooling
+data/
+access/
+.venv/
+.claude/
+.mcp.json
+.ignore

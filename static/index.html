@@ -1,0 +1,1379 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0f">
+<title>Auxilium — спільнота взаємодопомоги</title>
+<meta name="description" content="Перевірені автори студентських робіт: курсові, дипломні, реферати, вища математика, мови, право, економіка, IT.">
+<link rel="icon" href="img/f860e22e38d3a67aba683.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="data.js"></script>
+<style>
+  :root {
+    --bg: #0b0b0d; --bg2: #111114; --panel: rgba(255,255,255,.045); --panel2: rgba(255,255,255,.07);
+    --line: rgba(255,255,255,.09); --line2: rgba(232,196,120,.35);
+    --text: #f3efe6; --muted: #a39d92; --dim: #6f6a62;
+    --gold: #e8c478; --gold2: #b8903f; --goldg: linear-gradient(135deg, #f6dea0 0%, #e8c478 35%, #b8903f 100%);
+    --ok: #63d39a; --radius: 20px;
+    --sat: env(safe-area-inset-top); --sab: env(safe-area-inset-bottom);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15.5px/1.55 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         -webkit-font-smoothing: antialiased; overflow-x: hidden; padding-bottom: calc(86px + var(--sab)); }
+  @media (min-width: 900px) { body { padding-bottom: 0; } }
+  a { color: inherit; text-decoration: none; }
+  .serif { font-family: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 18px; }
+
+  .aurora { position: fixed; inset: -20vh -20vw auto; height: 90vh; pointer-events: none; z-index: 0;
+            background: radial-gradient(40vw 40vh at 20% 30%, rgba(232,196,120,.12), transparent 70%),
+                        radial-gradient(35vw 35vh at 80% 10%, rgba(120,170,150,.10), transparent 70%);
+            filter: blur(20px); animation: drift 18s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translate3d(3vw, 4vh, 0) scale(1.05); } }
+  .grain { position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .05;
+           background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  main, header, footer, nav { position: relative; z-index: 2; }
+
+  header.top { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+               background: rgba(11,11,13,.72); border-bottom: 1px solid var(--line); padding-top: var(--sat); }
+  .top .wrap { display: flex; align-items: center; gap: 12px; height: 62px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; }
+  .logo img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--line2), 0 0 24px rgba(232,196,120,.25); }
+  .logo span { background: var(--goldg); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .desk-nav { margin-left: auto; display: none; gap: 4px; }
+  .desk-nav a { padding: 8px 14px; border-radius: 999px; color: var(--muted); font-size: 14px; transition: .25s; }
+  .desk-nav a:hover { color: var(--text); background: var(--panel); }
+  .desk-nav a.on { color: #111; background: var(--goldg); font-weight: 600; }
+  .top .cta { margin-left: auto; }
+  @media (min-width: 900px) { .desk-nav { display: flex; } .top .cta { margin-left: 12px; } }
+  .cta .short { display: none; }
+  @media (max-width: 400px) { .cta .long { display: none; } .cta .short { display: inline; } }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; cursor: pointer; font: 600 15px/1 inherit;
+         padding: 14px 20px; border-radius: 14px; transition: transform .2s, box-shadow .3s, background .3s; white-space: nowrap; }
+  .btn:active { transform: scale(.97); }
+  .btn.gold { background: var(--goldg); color: #16120a; box-shadow: 0 10px 30px -10px rgba(232,196,120,.55), inset 0 1px 0 rgba(255,255,255,.5); }
+  .btn.gold:hover { box-shadow: 0 14px 40px -8px rgba(232,196,120,.7), inset 0 1px 0 rgba(255,255,255,.5); }
+  .btn.ghost { background: var(--panel); color: var(--text); border: 1px solid var(--line); }
+  .btn.ghost:hover { border-color: var(--line2); }
+  .btn.sm { padding: 10px 14px; font-size: 14px; border-radius: 12px; }
+
+  .hero { padding: 56px 0 30px; text-align: center; }
+  .emblem { width: 118px; height: 118px; margin: 0 auto 18px; border-radius: 50%; position: relative; }
+  .emblem img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; filter: grayscale(.2) contrast(1.1); }
+  .emblem::before { content: ""; position: absolute; inset: -6px; border-radius: 50%;
+                    background: conic-gradient(from 0deg, transparent, var(--gold), transparent 40%, var(--gold2), transparent 80%);
+                    animation: spin 8s linear infinite; z-index: -1; filter: blur(1px); }
+  .emblem::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; background: var(--bg); z-index: -1; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold);
+             padding: 7px 14px; border: 1px solid var(--line2); border-radius: 999px; background: rgba(232,196,120,.06); }
+  .hero h1 { font-size: clamp(44px, 9vw, 92px); line-height: .95; margin: 18px 0 8px; font-weight: 600; letter-spacing: -.01em; }
+  .hero h1 em { font-style: italic; background: var(--goldg); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .motto { color: var(--muted); font-style: italic; font-size: 19px; margin: 0 0 6px; }
+  .lead { color: var(--muted); max-width: 620px; margin: 10px auto 26px; font-size: 16.5px; }
+  .hero .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 640px; margin: 34px auto 0; }
+  .stat { padding: 16px 10px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); }
+  .stat b { display: block; font-size: 28px; line-height: 1; background: var(--goldg); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat span { font-size: 12.5px; color: var(--muted); }
+
+  .banner { margin: 26px auto 0; border-radius: 26px; overflow: hidden; position: relative; border: 1px solid var(--line); aspect-ratio: 16/6; }
+  .banner img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.02); }
+  .banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(11,11,13,.85)); }
+
+  section.page { display: none; animation: pageIn .5s ease both; }
+  section.page.on { display: block; }
+  @keyframes pageIn { from { opacity: 0; transform: translateY(10px); } }
+
+  .head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 40px 0 16px; flex-wrap: wrap; }
+  .head h2 { margin: 0; font-size: clamp(30px, 5vw, 44px); font-weight: 600; line-height: 1.05; }
+  .head p { margin: 4px 0 0; color: var(--muted); }
+
+  .search { position: sticky; top: calc(62px + var(--sat)); z-index: 10; padding: 10px calc((100vw - 100%) / 2) 12px;
+            margin: 0 calc((100% - 100vw) / 2); background: rgba(11,11,13,.86);
+            backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); border-bottom: 1px solid var(--line); }
+  .search > * { max-width: 1124px; margin-left: auto; margin-right: auto; }
+  @media (max-width: 1160px) { .search { padding-left: 18px; padding-right: 18px; margin: 0 -18px; } }
+  .field { display: flex; align-items: center; gap: 10px; padding: 0 16px; height: 56px; border-radius: 18px; background: var(--panel2);
+           border: 1px solid var(--line); transition: border-color .25s, box-shadow .25s; }
+  .field:focus-within { border-color: var(--line2); box-shadow: 0 0 0 4px rgba(232,196,120,.08); }
+  .field svg { flex: none; opacity: .7; }
+  .field input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--text); font-family: inherit; font-size: 16px; }
+  .field input::placeholder { color: var(--dim); }
+  .field input::-webkit-search-cancel-button, .field input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+  .field .clear { background: none; border: 0; color: var(--muted); font-size: 20px; cursor: pointer; padding: 4px; display: none; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 2px 2px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; padding: 8px 14px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: var(--muted);
+          font-size: 13.5px; cursor: pointer; transition: .2s; user-select: none; }
+  @media (hover: hover) { .chip:hover { color: var(--text); border-color: var(--line2); } }
+  .chip.on { background: var(--goldg); color: #16120a; border-color: transparent; font-weight: 600; }
+  .chip small { opacity: .6; margin-left: 4px; }
+  .count { color: var(--muted); font-size: 13.5px; margin: 10px 2px 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 30px; }
+  .card.pinned { border-color: rgba(232,196,120,.55); box-shadow: 0 0 0 1px rgba(232,196,120,.25), 0 18px 50px -20px rgba(232,196,120,.35); }
+  .fclear { display: none; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line2); background: rgba(232,196,120,.1);
+            color: var(--gold); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .aowner { display: flex; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .aowner .btn { flex: 1; padding-left: 6px; padding-right: 6px; }
+  .padmin .btn { flex: 1; }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 8px; }
+  @media (min-width: 720px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1080px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+  .card { position: relative; border-radius: var(--radius); padding: 18px; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.025));
+          border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; gap: 12px;
+          transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .35s; opacity: 0; transform: translateY(18px); }
+  .card.in { opacity: 1; transform: none; }
+  .card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+                  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(232,196,120,.12), transparent 40%); opacity: 0; transition: opacity .3s; }
+  .card:hover { border-color: var(--line2); box-shadow: 0 30px 60px -30px rgba(0,0,0,.8); }
+  .card:hover::before { opacity: 1; }
+  .card .num { position: absolute; top: 14px; right: 16px; font-size: 13px; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .who { display: flex; gap: 14px; align-items: center; }
+  .ava { width: 62px; height: 62px; flex: none; border-radius: 18px; overflow: hidden; display: grid; place-items: center; font-size: 22px; font-weight: 700;
+         color: #16120a; background: var(--goldg); box-shadow: 0 0 0 1px var(--line2); }
+  .ava img { width: 100%; height: 100%; object-fit: cover; }
+  .who h3 { margin: 0; font-size: 18px; line-height: 1.2; display: flex; align-items: center; gap: 6px; }
+  .who .h { color: var(--gold); font-size: 14px; }
+  .verified { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--goldg); color: #16120a; font-size: 11px; flex: none; }
+  .headline { font-size: 15px; color: var(--text); margin: 0; font-weight: 500; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .badge { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(99,211,154,.12); color: var(--ok); border: 1px solid rgba(99,211,154,.25); }
+  .badge.verified-badge { background: rgba(232,196,120,.12); color: var(--gold); border-color: var(--line2); font-weight: 600; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { font-size: 12.5px; padding: 4px 10px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); cursor: pointer; }
+  .tag:hover, .tag.hit { color: var(--gold); border-color: var(--line2); }
+  .about { color: #cfc9bd; font-size: 14.5px; max-height: 0; overflow: hidden; transition: max-height .5s ease; }
+  .about p { margin: 0 0 6px; }
+  .about .sec { margin-bottom: 8px; } .about .sec b { color: var(--text); display: block; }
+  .card.open .about { max-height: 900px; }
+  .more { background: none; border: 0; color: var(--gold); font-family: inherit; font-weight: 500; font-size: 14px; cursor: pointer; padding: 0; align-self: flex-start; }
+  .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
+  .acts .btn { flex: 1; }
+  mark { background: rgba(232,196,120,.28); color: var(--text); border-radius: 4px; padding: 0 2px; }
+  .empty { text-align: center; padding: 50px 20px; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius); margin-top: 10px; }
+  .empty b { display: block; color: var(--text); font-size: 18px; margin-bottom: 6px; }
+
+  .join { margin: 50px 0 10px; border-radius: 28px; padding: 30px 24px; text-align: center; position: relative; overflow: hidden;
+          background: radial-gradient(120% 120% at 50% 0%, rgba(232,196,120,.16), rgba(255,255,255,.02)); border: 1px solid var(--line2); }
+  .join h3 { font-size: clamp(26px, 4.5vw, 38px); margin: 0 0 8px; font-weight: 600; }
+  .join p { color: var(--muted); max-width: 560px; margin: 0 auto 18px; }
+
+  .split { display: grid; gap: 18px; grid-template-columns: 1fr; align-items: center; }
+  @media (min-width: 900px) { .split { grid-template-columns: 1.1fr .9fr; } }
+  .photo { border-radius: 26px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4/3; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .prose { color: #d6d0c4; font-size: 16px; }
+  .prose p { margin: 0 0 12px; }
+  .quote { border-left: 2px solid var(--gold); padding: 6px 0 6px 16px; color: var(--muted); margin: 14px 0; }
+
+  .plans { display: grid; gap: 14px; grid-template-columns: 1fr; margin-top: 18px; }
+  @media (min-width: 720px) { .plans { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1080px) { .plans { grid-template-columns: repeat(4, 1fr); } }
+  .plan { border-radius: 24px; padding: 22px 20px; background: var(--panel); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px;
+          position: relative; transition: transform .3s, border-color .3s; }
+  .plan:hover { transform: translateY(-4px); border-color: var(--line2); }
+  .plan.featured { background: linear-gradient(180deg, rgba(232,196,120,.16), rgba(232,196,120,.04)); border-color: var(--line2); }
+  .plan .code { font-size: 12px; letter-spacing: .2em; color: var(--gold); text-transform: uppercase; }
+  .plan h4 { margin: 0; font-size: 19px; }
+  .plan .price { font-size: 40px; font-weight: 700; line-height: 1; }
+  .plan .price small { font-size: 14px; color: var(--muted); font-weight: 500; margin-left: 4px; }
+  .plan p { margin: 0; color: var(--muted); font-size: 14px; }
+  .plan .pop { position: absolute; top: -11px; left: 20px; background: var(--goldg); color: #16120a; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; letter-spacing: .05em; }
+  .member { margin-top: 28px; border-radius: 30px; padding: 30px 24px; position: relative; overflow: hidden; text-align: center;
+            background: radial-gradient(120% 140% at 50% -20%, rgba(232,196,120,.28), rgba(232,196,120,.04) 55%, rgba(255,255,255,.02));
+            border: 1px solid var(--line2); box-shadow: 0 40px 80px -40px rgba(232,196,120,.35); }
+  .member::before { content: ""; position: absolute; inset: -40%; background: conic-gradient(from 0deg, transparent 0 70%, rgba(246,222,160,.18) 80%, transparent 90%);
+                    animation: spin 9s linear infinite; pointer-events: none; }
+  .member > * { position: relative; }
+  .member .kicker { font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+  .member h3 { font-size: clamp(28px, 5vw, 42px); margin: 10px 0 14px; font-weight: 600; }
+  .member .big { font-size: clamp(64px, 14vw, 112px); font-weight: 700; line-height: .9; letter-spacing: -.02em;
+                 background: var(--goldg); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .member .unit { color: var(--muted); font-size: 16px; margin-top: 6px; }
+  .member .day { display: inline-block; margin: 16px 0 20px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--line); color: var(--text); font-size: 14px; }
+  .plans { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 22px; text-align: left; }
+  @media (min-width: 720px) { .plans { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }
+  .plan-card { position: relative; border-radius: 24px; padding: 26px 20px 20px; background: rgba(11,11,13,.72); border: 1px solid var(--line);
+               display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; transition: border-color .3s, transform .3s; }
+  .plan-card:hover { transform: translateY(-3px); border-color: var(--line2); }
+  .plan-card.hit { border-color: var(--gold); box-shadow: 0 20px 50px -24px rgba(232,196,120,.55); }
+  .plan-card .tags { position: absolute; top: -12px; left: 0; right: 0; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+  .plan-card .tag { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+  .plan-card .tag.promo { background: linear-gradient(135deg, #ff6a5c, #e0362c); color: #fff; box-shadow: 0 6px 16px -6px rgba(224,54,44,.7); }
+  .plan-card .tag.best { background: var(--goldg); color: #16120a; }
+  .plan-card h4 { margin: 6px 0 8px; font-size: 19px; font-weight: 600; }
+  .plan-card .was { color: var(--dim); font-size: 18px; min-height: 26px; }
+  .plan-card .was s { text-decoration-color: #e0362c; text-decoration-thickness: 2px; }
+  .plan-card .was .save { margin-left: 8px; font-size: 13px; font-weight: 700; color: #ff7b6e; }
+  .plan-card .big { font-size: clamp(48px, 11vw, 64px) !important; }
+  .plan-card .unit { margin-top: 2px !important; }
+  .plan-card .day { margin: 12px 0 6px !important; font-size: 13px !important; }
+  .plan-card .until { font-size: 13px; color: #ff9b90; margin-bottom: 4px; }
+  .plan-card .note { font-size: 13.5px; color: var(--muted); margin-bottom: 4px; }
+  .plan-card > .btn { width: 100%; margin-top: auto; }
+  .plan-card .kadm { display: none; gap: 6px; width: 100%; margin-top: 10px; }
+  body.plans-edit .plan-card .kadm { display: flex; }
+  .plan-card .kadm .btn { flex: 1; padding-left: 0; padding-right: 0; }
+  .kbar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 18px; }
+  .kbar .ed { display: none; }
+  body.plans-edit .kbar .ed { display: inline-flex; }
+  .sheet input[type=number], .sheet input[type=date] { width: 100%; background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
+           color: var(--text); font-family: inherit; font-size: 15px; outline: none; color-scheme: dark; }
+  .sheet select.mselect { width: 100%; background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; color: var(--text); font: inherit; color-scheme: dark; }
+  .egrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 14px; }
+  @media (min-width: 520px) { .egrid { grid-template-columns: repeat(8, 1fr); } }
+  .ecell { aspect-ratio: 1; border-radius: 14px; border: 1px solid var(--line); background: var(--panel2); cursor: pointer; padding: 6px; display: grid; place-items: center; color: var(--muted); font: 12px/1.1 Inter, sans-serif; }
+  .ecell.on { border-color: var(--gold); background: rgba(232,196,120,.14); }
+  .ecell > div, .ecell > img, .ecell > video { width: 100%; height: 100%; }
+  .eani { display: inline-block; width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; }
+  .ib.m-icon { width: 38px; height: 38px; padding: 3px; display: grid; place-items: center; font-size: 16px; }
+  .ib.m-icon .eani { width: 28px; height: 28px; margin: 0; }
+  .botadm { display: none; justify-content: center; padding: 28px 18px 4px; }
+  body.is-admin .botadm { display: flex; }
+  .mb { background: var(--panel2); border: 1px solid var(--line); border-radius: 16px; padding: 10px; margin-top: 10px; }
+  .mb .r { display: flex; gap: 6px; align-items: center; }
+  .mb .r + .r { margin-top: 6px; }
+  .mb input[type=text], .mb select { flex: 1; min-width: 0; background: rgba(0,0,0,.25); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px;
+           color: var(--text); font-family: inherit; font-size: 14px; outline: none; }
+  .mb select { flex: 0 0 auto; max-width: 46%; color-scheme: dark; }
+  .mb .same { font-size: 12.5px; color: var(--muted); display: flex; gap: 6px; align-items: center; white-space: nowrap; }
+  .mb .same input { accent-color: #e8c478; }
+  .mprev { margin-top: 14px; padding: 12px; border-radius: 16px; background: #17212b; }
+  .mprev .t { white-space: pre-wrap; font-size: 14px; color: #f5f5f5; margin-bottom: 10px; }
+  .mprev .rw { display: flex; gap: 4px; margin-top: 4px; }
+  .mprev .rw span.primary { background: #3e88f7; } .mprev .rw span.success { background: #31a24c; } .mprev .rw span.danger { background: #e5484d; }
+  .mb .m-color { max-width: 34%; flex: 0 1 auto !important; }
+  .mb .same { white-space: normal !important; flex: 1; min-width: 0; line-height: 1.2; }
+  .mb .ib { width: 32px; height: 32px; }
+  .mprev .rw span { flex: 1; text-align: center; background: rgba(255,255,255,.1); border-radius: 8px; padding: 8px 4px; font-size: 13px; color: #fff; }
+  .sheet .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sheet .hint { font-size: 12.5px; color: var(--dim); margin-top: 6px; }
+  .member .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .perks { display: grid; gap: 14px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .perks { grid-template-columns: 1fr 1fr; } }
+  .perk { padding: 20px; border-radius: 22px; background: var(--panel); border: 1px solid var(--line); display: flex; gap: 14px; transition: border-color .3s, transform .3s; }
+  .perk:hover { border-color: var(--line2); transform: translateY(-3px); }
+  .perk i { font-style: normal; flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 22px;
+            background: rgba(232,196,120,.12); border: 1px solid var(--line2); color: var(--gold); font-weight: 700; }
+  .perk h4 { margin: 0 0 4px; font-size: 17px; }
+  .perk p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .twocol { display: grid; gap: 10px; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .twocol { grid-template-columns: 1fr 1fr; gap: 30px; } }
+  .terms { display: grid; gap: 10px; }
+  .term { display: flex; gap: 12px; padding: 14px 16px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); color: #d6d0c4; font-size: 14.5px; }
+  .term::before { content: "✦"; color: var(--gold); flex: none; }
+  .steps { display: grid; gap: 10px; counter-reset: s; }
+  .stp { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); font-size: 15px; }
+  .stp b { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--goldg); color: #16120a; font-size: 15px; }
+  .opts { display: grid; gap: 10px; grid-template-columns: 1fr; margin: 16px 0; }
+  @media (min-width: 720px) { .opts { grid-template-columns: 1fr 1fr; } }
+  .opt { display: flex; gap: 12px; align-items: center; padding: 16px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
+  .opt i { font-style: normal; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(232,196,120,.12); flex: none; }
+
+  .rules { display: grid; gap: 12px; margin-top: 16px; }
+  .rules-hero { text-align: center; padding: 44px 0 6px; }
+  .rules-hero h2 { font-size: clamp(36px, 7vw, 64px); margin: 14px 0 10px; font-weight: 600; line-height: 1; }
+  .rules-hero p { color: var(--muted); max-width: 620px; margin: 0 auto; font-size: 16.5px; }
+  .rules-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .rules-grid { grid-template-columns: 1fr 1fr; } .rules-grid .rule:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+  .rules-grid .rule { align-items: center; }
+  .rules-grid .rule b { font-size: 34px; min-width: 40px; text-align: center; }
+  .rules-grid .rule span { font-size: 15.5px; }
+  .adcard { margin-top: 40px; border-radius: 28px; padding: 26px 22px; border: 1px solid var(--line2);
+            background: radial-gradient(120% 140% at 0% 0%, rgba(232,196,120,.18), rgba(255,255,255,.02) 60%); display: grid; gap: 18px; }
+  .adcard-head { display: flex; gap: 16px; align-items: flex-start; }
+  .ad-ico { flex: none; width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-size: 26px; background: rgba(232,196,120,.14); border: 1px solid var(--line2); }
+  .adcard h3 { margin: 0 0 4px; font-size: clamp(24px, 4vw, 32px); font-weight: 600; }
+  .adcard p { margin: 0; color: var(--muted); }
+  .ad-points { display: grid; gap: 10px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .ad-points { grid-template-columns: repeat(3, 1fr); } }
+  .ad-point { padding: 14px 16px; border-radius: 16px; background: rgba(0,0,0,.25); border: 1px solid var(--line); display: flex; gap: 10px; align-items: center; }
+  .ad-point::before { content: "✦"; color: var(--gold); }
+  .adcard .btn { justify-self: start; }
+  .contact { margin-top: 40px; text-align: center; padding: 30px 20px; border-radius: 28px; background: var(--panel); border: 1px solid var(--line); }
+  .contact h3 { font-size: clamp(26px, 4.5vw, 36px); margin: 0 0 6px; font-weight: 600; }
+  .contact p { color: var(--muted); margin: 0 0 20px; }
+  .contact-grid { display: grid; gap: 10px; grid-template-columns: 1fr; max-width: 720px; margin: 0 auto; }
+  @media (min-width: 620px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+  .ccard { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,.03); border: 1px solid var(--line);
+           text-align: left; transition: border-color .25s, transform .25s; }
+  .ccard:hover { border-color: var(--line2); transform: translateY(-2px); }
+  .ccard i { font-style: normal; flex: none; width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: var(--goldg); color: #16120a; font-weight: 700; font-size: 17px; }
+  .ccard b { display: block; font-size: 15.5px; }
+  .ccard small { color: var(--muted); font-size: 13px; }
+  .rule { display: flex; gap: 16px; padding: 18px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); align-items: flex-start; }
+  .rule b { font-size: 26px; line-height: 1; min-width: 34px; background: var(--goldg); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .people { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+
+  footer { border-top: 1px solid var(--line); margin-top: 60px; padding: 30px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  footer .links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .foot-link { color: var(--muted); transition: color .2s; }
+  body.in-tg footer { display: none; }
+  .admin-entry { text-align: center; padding: 26px 18px 8px; color: var(--muted); font-size: 13px; }
+  body.in-tg .admin-entry { display: none; }
+  .admin-entry button { background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 4px; }
+  .admin-entry button:hover { color: var(--gold); }
+  .admin-entry .who { color: var(--gold); }
+  .toast { position: fixed; left: 50%; top: calc(74px + var(--sat)); transform: translate(-50%, -12px); opacity: 0; z-index: 60;
+           background: #1b1914; border: 1px solid var(--line2); color: var(--text); padding: 12px 18px; border-radius: 14px;
+           box-shadow: 0 18px 40px -12px rgba(0,0,0,.6); transition: .35s; font-size: 14px; max-width: calc(100vw - 32px); }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .login-box { text-align: center; padding: 6px 0 4px; }
+  .login-box .big { font-size: 46px; margin-bottom: 6px; }
+  .login-box p { color: var(--muted); margin: 8px 0 16px; }
+  .login-box .btn { width: 100%; }
+  .login-box .state { margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .spin { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--line2); border-top-color: var(--gold); border-radius: 50%;
+          animation: spin 0.9s linear infinite; vertical-align: -2px; margin-right: 6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .pgrid { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 14px; }
+  @media (min-width: 720px) { .pgrid { grid-template-columns: 1fr 1fr; } }
+  .pcard { border-radius: 24px; overflow: hidden; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.025));
+           border: 1px solid var(--line); display: flex; flex-direction: column; transition: border-color .3s, transform .3s; }
+  .pcard:hover { border-color: var(--line2); transform: translateY(-3px); }
+  .pcard .pimg { aspect-ratio: 16/9; background: #000; overflow: hidden; }
+  .pcard .pimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pcard .pbody { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .pcard h3 { margin: 0; font-size: 22px; font-weight: 600; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .pcard .ptext { color: #d6d0c4; font-size: 15px; white-space: pre-wrap; word-break: break-word; }
+  .pcard .ptext a { color: var(--gold); text-decoration: underline; }
+  .adlabel { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-family: Inter, sans-serif; }
+  .pcard .pacts { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  .pcard .pacts .btn.gold { flex: 1; }
+  .powner { display: flex; gap: 6px; padding: 10px 18px 16px; border-top: 1px solid var(--line); }
+  .powner .btn { flex: 1; }
+  .pempty { text-align: center; padding: 50px 20px; color: var(--muted); border: 1px dashed var(--line); border-radius: 24px; margin-top: 14px; }
+  .modal { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.7); backdrop-filter: blur(6px); display: none; align-items: flex-end; justify-content: center; }
+  .modal.on { display: flex; }
+  @media (min-width: 720px) { .modal { align-items: center; } }
+  .sheet { width: 100%; max-width: 620px; max-height: 92vh; overflow-y: auto; background: #141417; border: 1px solid var(--line2);
+           border-radius: 26px 26px 0 0; padding: 22px 18px calc(22px + var(--sab)); }
+  @media (min-width: 720px) { .sheet { border-radius: 26px; } }
+  .sheet h3 { margin: 0 0 12px; font-size: 26px; }
+  .sheet label { display: block; font-size: 13px; color: var(--muted); margin: 14px 0 6px; }
+  .sheet input[type=text], .sheet textarea { width: 100%; background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
+           color: var(--text); font-family: inherit; font-size: 15px; outline: none; }
+  .sheet input[type=text]:focus, .sheet textarea:focus { border-color: var(--line2); }
+  .sheet textarea { min-height: 160px; resize: vertical; }
+  .imgpick { border: 1px dashed var(--line2); border-radius: 16px; padding: 14px; text-align: center; color: var(--muted); cursor: pointer; }
+  .imgpick img { max-width: 100%; max-height: 220px; border-radius: 12px; display: block; margin: 0 auto 8px; }
+  .check { display: flex; gap: 10px; align-items: center; margin-top: 14px; color: var(--text); }
+  .check input { width: 20px; height: 20px; accent-color: #e8c478; }
+  .sheet .row2 { display: flex; gap: 10px; margin-top: 20px; }
+  .sheet .row2 .btn { flex: 1; }
+  .padmin { display: flex; gap: 10px; }
+  .padmin #padd { flex: 1; }
+  .pick-list { display: grid; gap: 10px; }
+  .pick { text-align: left; padding: 14px 16px; border-radius: 16px; background: var(--panel2); border: 1px solid var(--line); color: var(--text); cursor: pointer; font: inherit; }
+  .pick:hover { border-color: var(--line2); }
+  .pick b { display: block; font-size: 16px; } .pick span { color: var(--muted); font-size: 13px; }
+  .tpl-row { display: flex; gap: 8px; align-items: center; }
+  .tpl-row .pick { flex: 1; }
+  .bl { display: flex; gap: 6px; align-items: center; background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; padding: 8px; margin-top: 8px; }
+  .bl .kind { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); min-width: 64px; text-align: center; }
+  .bl input { flex: 1; min-width: 0; background: transparent !important; border: 0 !important; padding: 6px !important; }
+  .ib { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; flex: none; }
+  .ib:disabled { opacity: .3; }
+  .addrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .addrow button { padding: 7px 12px; border-radius: 999px; border: 1px dashed var(--line2); background: transparent; color: var(--gold); font-family: inherit; font-size: 13px; cursor: pointer; }
+  .pcard .pprice { font-size: 18px; color: var(--gold); font-weight: 600; }
+  .pcard .plist { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .pcard .plist li { padding-left: 22px; position: relative; color: #d6d0c4; }
+  .pcard .plist li::before { content: "✦"; position: absolute; left: 0; color: var(--gold); font-size: 12px; top: 3px; }
+  .pcard .plabel { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .pcard .pimg2 { border-radius: 16px; overflow: hidden; } .pcard .pimg2 img { width: 100%; display: block; }
+  @media (max-width: 899px) { footer { display: none; } }
+  .foot-link:hover { color: var(--gold); }
+
+  nav.tabs { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: calc(10px + var(--sab)); display: flex; gap: 4px; padding: 6px;
+             border-radius: 22px; background: rgba(22,22,26,.82); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%);
+             border: 1px solid var(--line); box-shadow: 0 20px 50px -20px rgba(0,0,0,.9); }
+  nav.tabs a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; border-radius: 16px; color: var(--muted); font-size: 11px; transition: .25s; }
+  nav.tabs a svg { width: 22px; height: 22px; }
+  nav.tabs a.on { background: var(--goldg); color: #16120a; font-weight: 600; }
+  @media (min-width: 900px) { nav.tabs { display: none; } }
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .card, .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="aurora"></div><div class="grain"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#authors" data-go="authors"><img src="img/f860e22e38d3a67aba683.jpg" alt=""><span>Auxilium</span></a>
+    <div class="desk-nav">
+      <a href="#authors" data-go="authors">Автори</a>
+      <a href="#services" data-go="services">Співпраця й реклама</a>
+      <a href="#partners" data-go="partners">Партнери</a>
+      <a href="#rules" data-go="rules">Правила чату</a>
+    </div>
+    <a class="btn gold sm cta" id="join-group" href="https://t.me/auxik_doc19"><span class="long">Приєднатися до групи</span><span class="short">Приєднатися</span></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="page" id="p-authors">
+    <div class="hero">
+      <div class="emblem reveal"><img src="img/f860e22e38d3a67aba683.jpg" alt="Auxilium"></div>
+      <div class="eyebrow reveal">✦ Спільнота взаємодопомоги ✦</div>
+      <h1 class="serif reveal">Auxilium<br><em>перевірені автори</em></h1>
+      <p class="motto serif reveal">Si felix esse vis, esto</p>
+      <p class="lead reveal">Курсові, дипломні, магістерські, вища математика, право, економіка, мови та IT — від авторів, яких ми перевірили особисто. Обирай свого і пиши напряму.</p>
+      <div class="actions reveal">
+        <a class="btn gold" href="#find" data-scroll="find">Знайти автора</a>
+        <a class="btn ghost" href="#services" data-go="services">Стати автором</a>
+      </div>
+      <div class="stats reveal">
+        <div class="stat"><b id="st-authors">0</b><span>перевірених авторів</span></div>
+        <div class="stat"><b id="st-subjects">0</b><span>предметів і видів робіт</span></div>
+        <div class="stat"><b id="st-since">2020</b><span>рік заснування</span></div>
+      </div>
+    </div>
+
+    <div class="head" id="find">
+      <div><h2 class="serif">Наші перевірені виконавці</h2><p>Шукай за предметом, видом роботи, ім'ям чи ніком — як завгодно.</p></div>
+    </div>
+    <div class="search">
+      <label class="field">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Наприклад: вишка, курсова з права, англійська, @dmitry_writer" autocomplete="off" enterkeyhint="search">
+        <button class="clear" id="clear" aria-label="Очистити">×</button>
+      </label>
+      <div class="chips" id="chips"></div>
+      <div class="count" id="count"><span id="count-text"></span><button class="fclear" id="fclear" type="button">✕ Очистити фільтри</button></div>
+    </div>
+    <div id="aadmin" class="padmin" style="display:none;margin-top:12px"><button class="btn gold" id="aadd">＋ Додати автора</button></div>
+    <div class="grid" id="grid"></div>
+
+    <div class="join reveal">
+      <h3 class="serif">Знаєш предмет? Ставай автором</h3>
+      <p>Місце в закріпленому списку перевірених виконавців, пости раз на три дні та потік студентів, яким потрібна саме твоя допомога.</p>
+      <a class="btn gold" href="#services" data-go="services">Дивитись пакети</a>
+    </div>
+  </section>
+
+  <section class="page" id="p-services">
+    <div class="member reveal" id="member"></div>
+    <div class="head"><div><h2 class="serif">Що входить</h2><p>Все, що потрібно, щоб тебе знаходили й обирали.</p></div></div>
+    <div class="perks" id="perks"></div>
+    <div class="twocol">
+      <div>
+        <div class="head" style="margin-top:30px"><div><h2 class="serif">Умови</h2></div></div>
+        <div class="terms" id="terms"></div>
+      </div>
+      <div>
+        <div class="head" style="margin-top:30px"><div><h2 class="serif">Як стати автором</h2></div></div>
+        <div class="steps" id="steps"></div>
+        <a class="btn gold" style="width:100%;margin-top:16px" id="join-btn" href="https://t.me/ant2291">Написати адміну й почати</a>
+      </div>
+    </div>
+
+    <div class="head"><div><h2 class="serif">Комерційна реклама</h2><p id="sv-commercial"></p></div></div>
+    <div class="opts" id="opts"></div>
+    <div class="people" id="sv-admins2"></div>
+  </section>
+
+  <section class="page" id="p-partners">
+    <div class="rules-hero reveal">
+      <div class="eyebrow">✦ Партнери ✦</div>
+      <h2 class="serif">Партнери Auxilium</h2>
+      <p>Перевірені сервіси та пропозиції, яким ми довіряємо.</p>
+    </div>
+    <div class="search" style="margin-top:18px">
+      <label class="field">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="pq" type="search" placeholder="Пошук серед партнерів" autocomplete="off" enterkeyhint="search">
+        <button class="clear" id="pclear" aria-label="Очистити">×</button>
+      </label>
+      <div class="count" id="pcount"></div>
+    </div>
+    <div id="padmin" style="display:none;margin-top:12px" class="padmin"><button class="btn gold" id="padd">＋ Додати партнера</button></div>
+    <div class="pgrid" id="pgrid"></div>
+  </section>
+
+  <section class="page" id="p-rules">
+    <div class="rules-hero reveal">
+      <div class="eyebrow">✦ Правила чату ✦</div>
+      <h2 class="serif">Правила чату Auxilium</h2>
+      <p>Ми — спільнота взаємодопомоги. Щоб у чаті було корисно й безпечно для всіх, діють прості правила.</p>
+    </div>
+
+    <div class="head"><div><h2 class="serif">Заборонено</h2></div></div>
+    <div class="rules-grid" id="rules"></div>
+
+    <div class="adcard reveal">
+      <div class="adcard-head"><span class="ad-ico">📣</span><div><h3 class="serif">Реклама в чаті — платно</h3>
+        <p>Хочеш рекламуватися в Auxilium? Лише за погодженням з адміністрацією.</p></div></div>
+      <div class="ad-points" id="ads"></div>
+      <a class="btn gold" href="#services" data-go="services">Дивитись умови співпраці</a>
+    </div>
+
+    <div class="contact reveal">
+      <h3 class="serif">Залишились питання?</h3>
+      <p>Пиши адмінам напряму або стеж за нами в соцмережах.</p>
+      <div class="contact-grid" id="contacts"></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="pmodal">
+  <div class="sheet">
+    <h3 class="serif" id="ptitle-h">Новий партнер</h3>
+    <div id="pf-body"></div>
+    <input type="file" id="pf-file" accept="image/*" hidden>
+    <div class="row2"><button class="btn ghost" id="pf-cancel">Скасувати</button><button class="btn gold" id="pf-save">Зберегти</button></div>
+  </div>
+</div>
+
+<div class="modal" id="kmodal">
+  <div class="sheet">
+    <h3 class="serif" id="k-h">Пакет</h3>
+    <div id="k-body"></div>
+    <div class="row2"><button class="btn ghost" id="k-cancel">Скасувати</button><button class="btn gold" id="k-save">Зберегти</button></div>
+  </div>
+</div>
+
+<div class="wrap botadm" id="botadm"><button class="btn ghost" id="menu-edit">🤖 Меню бота: текст і кнопки</button></div>
+
+<div class="modal" id="epick" style="z-index:60">
+  <div class="sheet">
+    <h3 class="serif">Анімація кнопки</h3>
+    <div class="hint" style="margin-top:0">Живий premium-емодзі перед текстом кнопки. Свої емодзі: надішли їх боту в особисті — зʼявляться тут першими.</div>
+    <div class="egrid" id="egrid"></div>
+    <div class="row2"><button class="btn ghost" id="e-cancel">Закрити</button></div>
+  </div>
+</div>
+
+<div class="admin-entry wrap" id="admin-entry"></div>
+
+<footer>
+  <div class="wrap">
+    <div><span class="serif" style="font-size:18px;color:var(--text)">Auxilium</span> · спільнота взаємодопомоги · <i class="serif">Si felix esse vis, esto</i></div>
+    <div class="links" id="foot"></div>
+  </div>
+</footer>
+
+<nav class="tabs">
+  <a href="#authors" data-go="authors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.4 3.6 5.2"/></svg>Автори</a>
+  <a href="#services" data-go="services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 15.6 6.6 18.5l1.2-6L3.3 8.3l6.1-.7z"/></svg>Співпраця</a>
+  <a href="#partners" data-go="partners"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M8 6V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1M3 12h18"/></svg>Партнери</a>
+  <a href="#rules" data-go="rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Правила</a>
+</nav>
+
+<script>
+const D = window.AUX;
+const tg = window.Telegram?.WebApp;
+const inTg = !!(tg && tg.initData);
+if (inTg) document.body.classList.add("in-tg");
+if (tg) {
+  tg.ready(); tg.expand();
+  try { tg.setHeaderColor("#0d0d0f"); tg.setBackgroundColor("#0b0b0d"); } catch (e) {}
+  try { if (tg.isVersionAtLeast?.("7.7")) tg.disableVerticalSwipes(); } catch (e) {}
+}
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const tme = (h) => "https://t.me/" + h;
+
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[href]");
+  if (!a) return;
+  const href = a.getAttribute("href");
+  if (a.dataset.go) { e.preventDefault(); go(a.dataset.go); return; }
+  if (a.dataset.scroll) { e.preventDefault(); $("#" + a.dataset.scroll).scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  if (!inTg) return;
+  if (/^https:\/\/t\.me\//.test(href)) { e.preventDefault(); tg.openTelegramLink(href); }
+  else if (/^https?:\/\//.test(href)) { e.preventDefault(); tg.openLink(href); }
+});
+
+function go(page, push = true) {
+  if (!["authors", "services", "partners", "rules"].includes(page)) page = "authors";
+  if (page === "partners") loadPartners();
+  if (window.AUXTRACK) AUXTRACK("page", page);
+  document.querySelectorAll("section.page").forEach(s => s.classList.toggle("on", s.id === "p-" + page));
+  document.querySelectorAll("[data-go]").forEach(a => a.classList.toggle("on", a.dataset.go === page && !a.classList.contains("logo") && !a.classList.contains("btn")));
+  if (push) history.replaceState(null, "", "#" + page);
+  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+  observe();
+  if (push && typeof countUp === "function") countUp();
+  try { tg?.HapticFeedback?.selectionChanged(); } catch (e) {}
+}
+
+const norm = (s) => String(s).toLowerCase().replace(/ё/g, "е").replace(/[іїыиєэ]/g, "и").replace(/[ʼ'’`]/g, "").replace(/[^a-zа-я0-9@+#]+/g, " ").trim();
+const SYN = {
+  "вишка": "вища математика", "вышка": "вища математика", "матан": "вища математика", "математика": "математика",
+  "англ": "англійська", "english": "англійська", "инглиш": "англійська", "немецк": "німецька", "испанск": "іспанська", "французск": "французька",
+  "айти": "it", "ит": "it", "програм": "it python javascript", "прог": "it python", "джава": "javascript", "питон": "python",
+  "юрид": "право юридичні", "юрист": "право", "права": "право", "праву": "право", "правом": "право", "правознав": "право", "бух": "бухоблік", "экономик": "економіка", "маркет": "маркетинг",
+  "диплом": "дипломні", "курсач": "курсові", "курсов": "курсові", "магистерск": "магістерські", "реферат": "реферати",
+  "презентац": "презентації", "эссе": "есе", "практик": "звіти з практики", "медицин": "медицина", "психолог": "психологія",
+  "философ": "філософія", "истори": "історія", "химия": "хімія", "статистик": "статистика", "аудит": "аудит", "налог": "податковий облік"
+};
+function expand(q) {
+  const stop = new Set(["з", "із", "зі", "по", "на", "в", "у", "и", "і", "та", "для", "с", "со", "до", "от", "від", "по"]);
+  const words = norm(q).split(" ").filter(w => w.length >= 2 && !stop.has(w));
+  return words.map(w => {
+    const variants = [w];
+    for (const [k, v] of Object.entries(SYN)) if (w.startsWith(norm(k)) || norm(k).startsWith(w) && w.length >= 3) variants.push(...norm(v).split(" "));
+    return [...new Set(variants)].map(v => v.length > 5 ? v.slice(0, Math.max(5, v.length - 2)) : v);
+  });
+}
+
+let authors = [], tagCount = {}, chipsList = [], activeTags = new Set(), AUTH_RAW = [], pinned = -1;
+const TOP = ["Курсові", "Дипломні", "Магістерські", "Вища математика", "Право", "Економіка", "Маркетинг", "Менеджмент", "Англійська", "Іноземні мови",
+             "Бухоблік", "IT", "Реферати", "Есе", "Презентації", "Звіти з практики", "Медицина", "Психологія", "Наукові статті"];
+function setAuthors(list) {
+  AUTH_RAW = list;
+  authors = list.map((a, i) => {
+    const text = [a.name, "@" + a.handle, a.handle, a.headline, ...(a.about || []), ...(a.sections || []).flatMap(s => [s.title, s.text]),
+                  ...(a.tags || []), ...(a.badges || [])].join(" ");
+    return { ...a, i, hay: norm(text) };
+  });
+  tagCount = {};
+  authors.forEach(a => (a.tags || []).forEach(t => tagCount[t] = (tagCount[t] || 0) + 1));
+  chipsList = TOP.filter(t => tagCount[t]).concat(Object.keys(tagCount).filter(t => !TOP.includes(t) && tagCount[t] > 1));
+  [...activeTags].forEach(t => { if (!tagCount[t]) activeTags.delete(t); });
+  $("#st-authors").dataset.to = authors.length;
+  $("#st-subjects").dataset.to = Object.keys(tagCount).length;
+}
+setAuthors(D.authors);
+
+function hl(text, terms) {
+  let out = esc(text);
+  if (!terms.length) return out;
+  const parts = terms.flat().filter(t => t.length >= 2).sort((a, b) => b.length - a.length);
+  if (!parts.length) return out;
+  const map = { "и": "[іїыиєэи]", "е": "[еёє]" };
+  const re = new RegExp("(" + parts.map(p => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").split("").map(c => map[c] || c).join("")).join("|") + ")", "gi");
+  return out.replace(re, "<mark>$1</mark>");
+}
+
+function avatar(a) {
+  if (a.img) return `<div class="ava"><img src="${a.img}" alt="" loading="lazy"></div>`;
+  const ini = (a.name || a.handle).replace(/[^A-Za-zА-Яа-яІіЇїЄєҐґ ]/g, "").split(" ").filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+  return `<div class="ava">${esc(ini || a.handle[0].toUpperCase())}</div>`;
+}
+
+function card(a, terms) {
+  const about = (a.about || []).map(p => `<p>${hl(p, terms)}</p>`).join("") +
+    (a.sections || []).map(s => `<div class="sec"><b>${esc(s.title)}</b>${hl(s.text, terms)}</div>`).join("");
+  const tagHtml = (a.tags || []).map(t => `<span class="tag ${activeTags.has(t) ? "hit" : ""}" data-tag="${esc(t)}">${hl(t, terms)}</span>`).join("");
+  const acts = [`<a class="btn gold" href="${tme(a.handle)}">Написати</a>`];
+  return `<article class="card${a.i === pinned && activeTags.size ? " pinned" : ""}" data-i="${a.i}">
+    <span class="num">${String(a.i + 1).padStart(2, "0")}</span>
+    <div class="who">${avatar(a)}<div><h3>${hl(a.name, terms)} <span class="verified" title="Перевірений виконавець">✓</span></h3>
+      <a class="h" href="${tme(a.handle)}">${hl("@" + a.handle, terms)}</a></div></div>
+    <p class="headline">${hl(a.headline, terms)}</p>
+    <div class="badges"><span class="badge verified-badge">✓ Перевірений автор</span>${(a.badges || []).map(b => `<span class="badge">${esc(b)}</span>`).join("")}</div>
+    <div class="tags">${tagHtml}</div>
+    <div class="about">${about}</div>
+    <button class="more">Детальніше ↓</button>
+    <div class="acts">${acts.join("")}</div>
+    ${pOwner ? `<div class="aowner">
+      <button class="btn ghost sm" data-amove="${a.i}" data-dir="-1" ${a.i === 0 ? "disabled" : ""}>↑</button>
+      <button class="btn ghost sm" data-amove="${a.i}" data-dir="1" ${a.i === AUTH_RAW.length - 1 ? "disabled" : ""}>↓</button>
+      <button class="btn ghost sm" data-aedit="${a.i}">Редагувати</button>
+      <button class="btn ghost sm" data-adel="${a.i}">Видалити</button></div>` : ""}
+  </article>`;
+}
+
+function render() {
+  const q = $("#q").value.trim();
+  $("#clear").style.display = q ? "block" : "none";
+  const terms = q ? expand(q) : [];
+  const list = authors.filter(a => {
+    if (activeTags.size && ![...activeTags].every(t => (a.tags || []).includes(t))) return false;
+    return terms.every(variants => variants.some(v => a.hay.includes(v)));
+  });
+  if (!activeTags.size) pinned = -1;
+  const top = list.findIndex(a => a.i === pinned);
+  if (top > 0) list.unshift(...list.splice(top, 1));
+  $("#grid").innerHTML = list.length ? list.map(a => card(a, terms)).join("") :
+    `<div class="empty" style="grid-column:1/-1"><b>Нікого не знайшли 🤔</b>Спробуй інше слово або напиши адміну — підберемо автора під твоє завдання.<br><br>
+      <a class="btn gold" href="${tme(D.admins[0].handle)}">Написати адміну</a></div>`;
+  $("#count-text").textContent = (q || activeTags.size) ? `Знайдено: ${list.length} з ${authors.length}` : `Усі ${authors.length} перевірених авторів`;
+  $("#fclear").style.display = (q || activeTags.size) ? "inline-flex" : "none";
+  $("#chips").innerHTML = chipsList.map(t => `<span class="chip ${activeTags.has(t) ? "on" : ""}" data-chip="${esc(t)}">${esc(t)}<small>${tagCount[t]}</small></span>`).join("");
+  requestAnimationFrame(() => document.querySelectorAll(".card").forEach((c, i) => setTimeout(() => c.classList.add("in"), 40 * Math.min(i, 8))));
+}
+
+let t;
+$("#q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { render(); syncUrl(); }, 90); });
+$("#clear").onclick = (e) => { e.preventDefault(); $("#q").value = ""; render(); syncUrl(); $("#q").focus(); };
+document.addEventListener("click", (e) => {
+  const chip = e.target.closest("[data-chip]");
+  if (chip) { const v = chip.dataset.chip; pinned = -1; activeTags = activeTags.has(v) ? new Set() : new Set([v]); render(); syncUrl(); if (activeTags.size) toResults(); return; }
+  const tag = e.target.closest("[data-tag]");
+  if (tag) {
+    const v = tag.dataset.tag, from = tag.closest(".card");
+    if (activeTags.has(v)) { activeTags = new Set(); pinned = -1; } else { activeTags = new Set([v]); pinned = from ? +from.dataset.i : -1; }
+    render(); syncUrl(); toResults(); return;
+  }
+  if (e.target.closest("#fclear")) { activeTags = new Set(); pinned = -1; $("#q").value = ""; render(); syncUrl(); toResults(); return; }
+  const more = e.target.closest(".more");
+  if (more) { const c = more.closest(".card"); c.classList.toggle("open"); more.textContent = c.classList.contains("open") ? "Згорнути ↑" : "Детальніше ↓"; }
+});
+document.addEventListener("pointermove", (e) => {
+  const c = e.target.closest?.(".card"); if (!c) return;
+  const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px");
+});
+function toResults() {
+  const first = $("#grid .card") || $("#grid");
+  const head = $("header.top").offsetHeight, bar = $(".search").offsetHeight;
+  requestAnimationFrame(() => window.scrollTo({ top: Math.max(0, first.getBoundingClientRect().top + scrollY - head - bar - 20), behavior: "smooth" }));
+  const chip = $("#chips .chip.on"); if (chip) chip.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+}
+function syncUrl() {
+  const p = new URLSearchParams(); const q = $("#q").value.trim();
+  if (q) p.set("q", q); if (activeTags.size) p.set("tag", [...activeTags].join(","));
+  history.replaceState(null, "", (p.toString() ? "?" + p : location.pathname) + location.hash);
+}
+
+const SET = { group: D.channel, packages: D.services.packages || [] };
+let kEdit = -1;
+const money = (n) => Number(n).toLocaleString("uk-UA");
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const promoOn = (p) => p.old > p.price && (!p.until || p.until >= today());
+const months = (n) => n % 12 === 0 ? (n === 12 ? "рік" : n / 12 + (n / 12 < 5 ? " роки" : " років")) : n === 6 ? "пів року" : n + (n === 1 ? " місяць" : n < 5 ? " місяці" : " місяців");
+function applyGroup() {
+  $("#join-group").href = SET.group;
+  $$(".group-link").forEach(a => a.href = SET.group);
+}
+function renderPlans() {
+  const list = SET.packages, editing = document.body.classList.contains("plans-edit");
+  const cards = list.map((p, i) => {
+    const on = promoOn(p), price = on || !p.old ? p.price : Math.max(p.price, p.old);
+    const pct = on ? Math.round((1 - p.price / p.old) * 100) : 0;
+    const perMonth = Math.round(price / p.months), perDay = Math.round(price / (p.months * 30.4));
+    const until = on && p.until ? p.until.slice(8, 10) + "." + p.until.slice(5, 7) : "";
+    const tags = (on ? `<span class="tag promo">🔥 ${esc(p.promo || "Акція")} −${pct}%</span>` : "") + (p.hit ? `<span class="tag best">★ Найвигідніше</span>` : "");
+    const msg = encodeURIComponent(`Привіт! Хочу оформити «${p.title}» за ${money(price)} грн`);
+    return `<div class="plan-card${p.hit ? " hit" : ""}">
+      ${tags ? `<div class="tags">${tags}</div>` : ""}
+      <h4>${esc(p.title)}</h4>
+      <div class="was">${on ? `<s>${money(p.old)} грн</s><span class="save">економія ${money(p.old - p.price)}</span>` : ""}</div>
+      <div class="big"><span>${money(price)}</span></div>
+      <div class="unit">грн / ${months(p.months)}</div>
+      <div class="day">≈ ${money(perMonth)} грн/міс · ≈ ${perDay} грн/день</div>
+      ${until ? `<div class="until">⏳ Акція діє до ${until}</div>` : ""}
+      ${p.note ? `<div class="note">${esc(p.note)}</div>` : ""}
+      <a class="btn gold" href="${tme(D.admins[0].handle)}?text=${msg}">Оформити</a>
+      <div class="kadm"><button class="btn ghost sm" data-kup="${i}" ${i ? "" : "disabled"}>↑</button><button class="btn ghost sm" data-kdown="${i}" ${i < list.length - 1 ? "" : "disabled"}>↓</button>
+        <button class="btn ghost sm" data-kedit="${i}">✎ Змінити</button><button class="btn ghost sm" data-kdel="${i}">🗑</button></div>
+    </div>`;
+  }).join("");
+  const admin = pOwner ? `<div class="kbar">
+      <button class="btn ${editing ? "gold" : "ghost"} sm" id="k-mode">${editing ? "✓ Готово" : "✎ Режим редагування"}</button>
+      <button class="btn ghost sm ed" id="k-add">＋ Додати пакет</button>
+      <button class="btn ghost sm ed" id="k-group">🔗 Посилання на групу</button></div>` : "";
+  $("#member").innerHTML = `<div class="kicker">✦ Обери свій термін ✦</div>
+      <h3 class="serif">${esc(D.services.membership.title)}</h3>
+      <div class="plans">${cards || `<div class="pempty">Пакетів поки немає</div>`}</div>
+      <div class="row" style="margin-top:18px"><a class="btn ghost" href="#perks" data-scroll="perks">Що входить ↓</a></div>${admin}`;
+}
+let MENU = null, EMOJI = null, ANIMS = [], PICK_IDX = -1;
+const EMO_DATA = {};
+function loadScript(src) { return new Promise((ok, no) => { const t = document.createElement("script"); t.src = src; t.onload = ok; t.onerror = no; document.head.appendChild(t); }); }
+async function emojiLib() {
+  if (EMOJI) return EMOJI;
+  const [d] = await Promise.all([papi("api/emoji"), window.lottie ? 0 : loadScript("https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie_light.min.js").catch(() => 0)]);
+  EMOJI = d.items || [];
+  return EMOJI;
+}
+async function emoJson(e) {
+  if (!EMO_DATA[e.id]) EMO_DATA[e.id] = fetch(e.file).then(r => r.body.pipeThrough(new DecompressionStream("gzip"))).then(b => new Response(b).json());
+  return EMO_DATA[e.id];
+}
+async function mountEmoji(el, id) {
+  const e = (EMOJI || []).find(x => x.id === id);
+  if (!e) { el.textContent = "✨"; return; }
+  if (e.file.endsWith(".webm")) { el.innerHTML = `<video src="${e.file}" autoplay loop muted playsinline style="width:100%;height:100%"></video>`; return; }
+  if (!e.file.endsWith(".tgs") || !window.lottie || !window.DecompressionStream) { el.textContent = e.emoji || "✨"; return; }
+  try {
+    const data = await emoJson(e);
+    if (!el.isConnected) return;
+    el.innerHTML = "";
+    ANIMS.push(lottie.loadAnimation({ container: el, renderer: "svg", loop: true, autoplay: true, animationData: data }));
+  } catch (err) { el.textContent = e.emoji || "✨"; }
+}
+function mountAll(root) {
+  ANIMS = ANIMS.filter(a => { if (!a.wrapper || !a.wrapper.isConnected) { a.destroy(); return false; } return true; });
+  $$("[data-eid]", root).forEach(el => { if (el.dataset.eid) mountEmoji(el, el.dataset.eid); });
+}
+async function openPicker(i) {
+  PICK_IDX = i;
+  $("#egrid").innerHTML = `<div class="spin"></div>`;
+  $("#epick").classList.add("on");
+  try { await emojiLib(); } catch (e) { $("#egrid").textContent = "Не вдалося завантажити бібліотеку"; return; }
+  const cur = MENU.buttons[i].icon || "";
+  $("#egrid").innerHTML = `<button class="ecell ${cur ? "" : "on"}" data-pick="">Без</button>` +
+    EMOJI.map(e => `<button class="ecell ${cur === e.id ? "on" : ""}" data-pick="${e.id}" title="${esc(e.emoji)}"><div data-lazy="${e.id}">${esc(e.emoji)}</div></button>`).join("");
+  const io = new IntersectionObserver((es) => es.forEach(x => { if (x.isIntersecting) { io.unobserve(x.target); mountEmoji(x.target, x.target.dataset.lazy); } }), { root: $("#epick .sheet") });
+  $$("#egrid [data-lazy]").forEach(el => io.observe(el));
+}
+function closePicker() {
+  $("#epick").classList.remove("on");
+  $("#egrid").innerHTML = "";
+  mountAll(document);
+}
+$("#e-cancel").addEventListener("click", closePicker);
+$("#epick").addEventListener("click", (e) => {
+  if (e.target.id === "epick") return closePicker();
+  const c = e.target.closest("[data-pick]");
+  if (!c) return;
+  Object.assign(MENU, readMenu());
+  MENU.buttons[PICK_IDX].icon = c.dataset.pick;
+  closePicker();
+  drawMenu();
+});
+const TAB_NAMES = { "": "Mini App: головна", authors: "Mini App: Автори", services: "Mini App: Співпраця", partners: "Mini App: Партнери", rules: "Mini App: Правила" };
+function menuRow(b, i, n) {
+  const opts = Object.entries(TAB_NAMES).map(([v, t]) => `<option value="tab:${v}" ${b.kind === "tab" && b.value === v ? "selected" : ""}>${t}</option>`).join("") +
+    `<option value="group" ${b.kind === "group" ? "selected" : ""}>Група (посилання з налаштувань)</option>` +
+    `<option value="bot" ${b.kind === "bot" ? "selected" : ""}>Бот (видно лише в групі)</option>` +
+    `<option value="url" ${b.kind === "url" ? "selected" : ""}>Своє посилання…</option>`;
+  return `<div class="mb" data-mi="${i}">
+    <div class="r"><button class="ib m-icon" data-micon="${i}" title="Анімація">${b.icon ? `<span class="eani" data-eid="${b.icon}"></span>` : "✨"}</button><input type="hidden" class="m-iconid" value="${esc(b.icon || "")}"><input type="text" class="m-text" value="${esc(b.text)}" placeholder="Текст кнопки" maxlength="64"><select class="m-kind">${opts}</select></div>
+    <div class="r" ${b.kind === "url" ? "" : 'style="display:none"'}><input type="text" class="m-url" value="${esc(b.kind === "url" ? b.value : "")}" placeholder="https://… або @нік"></div>
+    <div class="r"><select class="m-color">${[["", "⚪ Звичайна"], ["primary", "🔵 Синя"], ["success", "🟢 Зелена"], ["danger", "🔴 Червона"]].map(([v, t]) => `<option value="${v}" ${(b.color || "") === v ? "selected" : ""}>${t}</option>`).join("")}</select>
+      <label class="same"><input type="checkbox" class="m-same" ${b.same ? "checked" : ""} ${i ? "" : "disabled"}> поруч з попередньою</label>
+      <button class="ib" data-mup="${i}" ${i ? "" : "disabled"}>↑</button><button class="ib" data-mdown="${i}" ${i < n - 1 ? "" : "disabled"}>↓</button><button class="ib" data-mdel="${i}">🗑</button></div>
+  </div>`;
+}
+function readMenu() {
+  const buttons = $$("#k-body .mb").map(el => {
+    const [kind, value] = (() => { const v = $(".m-kind", el).value; return v.startsWith("tab:") ? ["tab", v.slice(4)] : v === "url" ? ["url", $(".m-url", el).value] : [v, ""]; })();
+    return { text: $(".m-text", el).value, kind, value, same: $(".m-same", el).checked, color: $(".m-color", el).value, icon: $(".m-iconid", el).value };
+  });
+  return { text: $("#m-msg").value, buttons, effect: $("#m-effect").value };
+}
+function drawMenu() {
+  const n = MENU.buttons.length;
+  $("#k-body").innerHTML = `<label for="m-msg">Текст привітання (/start)</label><textarea id="m-msg" style="min-height:130px">${esc(MENU.text)}</textarea>
+    <div class="hint">Можна &lt;b&gt;жирний&lt;/b&gt;, &lt;i&gt;курсив&lt;/i&gt;, &lt;u&gt;підкреслений&lt;/u&gt;.</div>
+    <label for="m-effect">Анімація при /start</label><select id="m-effect" class="mselect">${[["", "Без анімації"], ["5104841245755180586", "🔥 Вогонь"], ["5046509860389126442", "🎉 Конфеті"], ["5159385139981059251", "❤️ Серця"], ["5107584321108051014", "👍 Лайк"]].map(([v, t]) => `<option value="${v}" ${(MENU.effect || "") === v ? "selected" : ""}>${t}</option>`).join("")}</select>
+    <label>Кнопки</label><div id="m-list">${MENU.buttons.map((b, i) => menuRow(b, i, n)).join("")}</div>
+    <div class="addrow"><button type="button" id="m-add">＋ Додати кнопку</button><button type="button" id="m-reset">↺ Як було спочатку</button></div>
+    <label>Як виглядатиме в боті</label><div class="mprev" id="m-prev"></div>`;
+  previewMenu();
+  if (MENU.buttons.some(b => b.icon)) emojiLib().then(() => mountAll($("#k-body"))).catch(() => {});
+}
+function previewMenu() {
+  const m = readMenu(), rows = [];
+  m.buttons.forEach((b, i) => { if (b.same && i && rows.at(-1).length < 3) rows.at(-1).push(b); else rows.push([b]); });
+  $("#m-prev").innerHTML = `<div class="t">${m.text.replace(/<(?!\/?(b|i|u|s)>)[^>]*>/g, "").replace(/&/g, "&amp;").replace(/<(\/?)(b|i|u|s)>/g, "\u0001$1$2\u0002").replace(/</g, "&lt;").replace(/\u0001/g, "<").replace(/\u0002/g, ">")}</div>` +
+    rows.map(r => `<div class="rw">${r.map(b => `<span class="${b.color || ""}">${b.icon ? `<i class="eani" data-eid="${b.icon}"></i>` : ""}${esc(b.text || "…")}</span>`).join("")}</div>`).join("");
+  if (EMOJI) mountAll($("#m-prev"));
+}
+function openMenu() {
+  kEdit = "menu";
+  MENU = { text: SET.text, effect: SET.effect || "", buttons: SET.buttons.map(b => Object.assign({}, b)) };
+  $("#k-h").textContent = "Меню бота";
+  drawMenu();
+  $("#kmodal").classList.add("on");
+}
+$("#menu-edit").addEventListener("click", openMenu);
+$("#k-body").addEventListener("input", () => { if (kEdit === "menu") previewMenu(); });
+$("#k-body").addEventListener("change", (e) => {
+  if (kEdit !== "menu" || !e.target.classList.contains("m-kind")) return;
+  const urlRow = e.target.closest(".mb").querySelectorAll(".r")[1];
+  urlRow.style.display = e.target.value === "url" ? "" : "none";
+  if (e.target.value === "url") $(".m-url", urlRow).focus();
+  previewMenu();
+});
+$("#k-body").addEventListener("click", (e) => {
+  if (kEdit !== "menu") return;
+  const t = e.target.closest("button");
+  if (!t) return;
+  e.preventDefault();
+  const cur = readMenu(); Object.assign(MENU, cur);
+  const L = MENU.buttons;
+  if (t.id === "m-add") L.push({ text: "", kind: "tab", value: "", same: false });
+  else if (t.id === "m-reset") { if (!confirm("Повернути початковий текст і кнопки?")) return; MENU = { text: SET.defText, effect: "5104841245755180586", buttons: SET.defButtons.map(b => Object.assign({}, b)) }; }
+  else if (t.dataset.mdel) { if (L.length < 2) return toast("Має лишитись хоча б одна кнопка"); L.splice(+t.dataset.mdel, 1); }
+  else if (t.dataset.micon) return openPicker(+t.dataset.micon);
+  else if (t.dataset.mup || t.dataset.mdown) { const i = +(t.dataset.mup || t.dataset.mdown), j = t.dataset.mup ? i - 1 : i + 1; [L[i], L[j]] = [L[j], L[i]]; }
+  else return;
+  drawMenu();
+  if (t.id === "m-add") { const all = $$("#k-body .m-text"); all.at(-1).focus(); }
+});
+async function loadSettings() {
+  try { const d = await papi("api/settings"); Object.assign(SET, d); } catch (e) { return; }
+  applyGroup(); renderPlans();
+}
+async function saveSettings(body, ok) {
+  try { const d = await pjson("api/settings", "POST", body); Object.assign(SET, d); applyGroup(); renderPlans(); toast(ok); return true; }
+  catch (e) { toast("⚠️ " + e.message); return false; }
+}
+function kField(id, label, value, type = "text", extra = "") {
+  return `<label for="${id}">${label}</label><input type="${type}" id="${id}" value="${esc(value ?? "")}" ${extra}>`;
+}
+function openPlan(i) {
+  kEdit = i;
+  const p = i >= 0 ? SET.packages[i] : { title: "", months: 12, price: "", old: "", promo: "Акція", until: "", hit: false, note: "" };
+  $("#k-h").textContent = i >= 0 ? "Редагувати пакет" : "Новий пакет";
+  $("#k-body").innerHTML = kField("k-title", "Назва", p.title, "text", 'placeholder="Абонемент на рік"') +
+    `<div class="two"><div>${kField("k-price", "Ціна, грн", p.price, "number", 'inputmode="numeric" min="1"')}</div>
+      <div>${kField("k-months", "Термін, місяців", p.months, "number", 'inputmode="numeric" min="1"')}</div></div>
+    <div class="two"><div>${kField("k-old", "Стара ціна (перекреслена)", p.old || "", "number", 'inputmode="numeric" placeholder="порожньо — без акції"')}</div>
+      <div>${kField("k-until", "Акція до (необовʼязково)", p.until, "date")}</div></div>
+    ${kField("k-promo", "Напис акції", p.promo, "text", 'placeholder="Акція, Новорічна знижка…"')}
+    <div class="hint">Акція показується, коли стара ціна більша за нову. Після дати «Акція до» знижка зникає сама і діє стара ціна.</div>
+    ${kField("k-note", "Примітка під ціною (необовʼязково)", p.note, "text", 'placeholder="Наприклад: перші 10 місць"')}
+    <label class="check"><input type="checkbox" id="k-hit" ${p.hit ? "checked" : ""}> Позначка «★ Найвигідніше»</label>`;
+  $("#kmodal").classList.add("on");
+}
+function openGroup() {
+  kEdit = "group";
+  $("#k-h").textContent = "Посилання на групу";
+  $("#k-body").innerHTML = kField("k-group-url", "Куди веде «Приєднатися до групи»", SET.group, "text", 'placeholder="https://t.me/... або @нік"') +
+    `<div class="hint">Діє одразу на сайті, в Mini App і на кнопці в боті.</div>`;
+  $("#kmodal").classList.add("on");
+}
+$("#k-cancel").addEventListener("click", () => $("#kmodal").classList.remove("on"));
+$("#kmodal").addEventListener("click", (e) => { if (e.target.id === "kmodal") $("#kmodal").classList.remove("on"); });
+$("#k-save").addEventListener("click", async () => {
+  let ok;
+  if (kEdit === "group") ok = await saveSettings({ group: $("#k-group-url").value }, "✓ Посилання збережено");
+  else if (kEdit === "menu") {
+    const m = readMenu();
+    if (m.buttons.some(b => !b.text.trim())) return toast("⚠️ У кожної кнопки має бути текст");
+    ok = await saveSettings(m, "✓ Меню бота збережено — перевір /start");
+  }
+  else {
+    const p = { title: $("#k-title").value, price: $("#k-price").value, months: $("#k-months").value, old: $("#k-old").value,
+      until: $("#k-until").value, promo: $("#k-promo").value, note: $("#k-note").value, hit: $("#k-hit").checked };
+    if (!p.title.trim() || !(+p.price > 0)) return toast("⚠️ Вкажи назву і ціну");
+    const list = SET.packages.slice();
+    if (kEdit >= 0) list[kEdit] = Object.assign({}, list[kEdit], p); else list.push(p);
+    ok = await saveSettings({ packages: list }, "✓ Пакет збережено");
+  }
+  if (ok) $("#kmodal").classList.remove("on");
+});
+document.addEventListener("click", async (e) => {
+  const t = e.target.closest("button");
+  if (!t || !t.closest("#member")) return;
+  if (t.id === "k-mode") { document.body.classList.toggle("plans-edit"); return renderPlans(); }
+  if (t.id === "k-add") return openPlan(-1);
+  if (t.id === "k-group") return openGroup();
+  const list = SET.packages.slice();
+  if (t.dataset.kedit) return openPlan(+t.dataset.kedit);
+  if (t.dataset.kdel) {
+    const i = +t.dataset.kdel;
+    if (!confirm(`Видалити пакет «${list[i].title}»?`)) return;
+    list.splice(i, 1); return saveSettings({ packages: list }, "Пакет видалено");
+  }
+  const up = t.dataset.kup, down = t.dataset.kdown;
+  if (up || down) {
+    const i = +(up || down), j = up ? i - 1 : i + 1;
+    [list[i], list[j]] = [list[j], list[i]];
+    return saveSettings({ packages: list }, "✓ Порядок змінено");
+  }
+});
+
+function people(list) { return list.map(a => `<a class="btn ghost sm" href="${tme(a.handle)}">✉️ ${esc(a.name)} · @${esc(a.handle)}</a>`).join(""); }
+function fillStatic() {
+  const s = D.services, r = D.rules;
+  $("#sv-commercial").textContent = s.commercial;
+  $("#sv-admins2").innerHTML = people(D.admins);
+  const m = s.membership;
+  renderPlans();
+  $("#perks").innerHTML = m.perks.map(p => `<div class="perk reveal"><i>${esc(p.icon)}</i><div><h4>${esc(p.title)}</h4><p>${esc(p.text)}</p></div></div>`).join("");
+  $("#terms").innerHTML = m.terms.map(t => `<div class="term reveal">${esc(t)}</div>`).join("");
+  $("#steps").innerHTML = m.steps.map((t, i) => `<div class="stp reveal"><b>${i + 1}</b><span>${esc(t)}</span></div>`).join("");
+  $("#join-btn").href = tme(D.admins[0].handle);
+  applyGroup();
+  const icons = ["⚡️", "🚀", "📌", "🤝"];
+  $("#opts").innerHTML = s.options.map((o, i) => `<div class="opt reveal"><i>${icons[i % icons.length]}</i><span>${esc(o)}</span></div>`).join("");
+  $("#rules").innerHTML = r.banned.map((x, i) => `<div class="rule reveal"><b class="serif">${i + 1}</b><span>${esc(x)}</span></div>`).join("");
+  $("#ads").innerHTML = r.ads.map(x => `<div class="ad-point">${esc(x)}</div>`).join("");
+  $("#contacts").innerHTML = D.admins.map(a => `<a class="ccard" href="${tme(a.handle)}"><i>${esc(a.name[0])}</i><div><b>${esc(a.name)} · адмін</b><small>@${esc(a.handle)}</small></div></a>`).join("") +
+    `<a class="ccard group-link" href="${SET.group}"><i>✈</i><div><b>Група в Telegram</b><small>Приєднатися до спільноти</small></div></a>` +
+    `<a class="ccard" href="${D.instagram}"><i>◎</i><div><b>Instagram</b><small>Ми в Instagram</small></div></a>`;
+  $("#foot").innerHTML = `<a class="foot-link" href="#authors" data-go="authors">Автори</a><a class="foot-link" href="#services" data-go="services">Співпраця</a><a class="foot-link" href="#rules" data-go="rules">Правила</a>`;
+}
+
+let io;
+function observe() {
+  io?.disconnect();
+  io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll("section.page.on .reveal:not(.in), .hero .reveal:not(.in), .join.reveal:not(.in)").forEach(el => io.observe(el));
+}
+function countUp() {
+  document.querySelectorAll("[data-to]").forEach(el => {
+    const to = +el.dataset.to, start = performance.now();
+    const fmt = (n) => to >= 1000 ? n.toLocaleString("uk-UA") : String(n);
+    const step = (now) => { const k = Math.min(1, (now - start) / 1200); el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+
+let PARTNERS = [], pOwner = false, pLoaded = false, pEdit = null, pForm = [], pImgIdx = -1, pMode = null, aEdit = -1;
+const INIT = tg?.initData || "";
+let SESS = "", adminName = "";
+try { SESS = localStorage.getItem("aux_admin") || ""; } catch (e) {}
+const KINDS = {
+  title: { name: "Назва", hint: "Назва партнера" },
+  image: { name: "Фото", hint: "Фото або банер" },
+  text: { name: "Текст", hint: "Будь-який текст: абзаци, емодзі, посилання" },
+  list: { name: "Список", hint: "Кожен пункт з нового рядка" },
+  price: { name: "Ціна", hint: "Наприклад: від 3 грн / сторінка" },
+  button: { name: "Кнопка", hint: "Текст кнопки й посилання" },
+  tags: { name: "Теги", hint: "Через кому — для пошуку" },
+  ad: { name: "Реклама", hint: "Позначка «Реклама» на картці" },
+};
+const PARTNER_FIELDS = [
+  { type: "title", label: "Назва" },
+  { type: "image", label: "Фото" },
+  { type: "text", label: "Опис" },
+  { type: "list", label: "Послуги" },
+  { type: "price", label: "Ціна" },
+  { type: "button", label: "Кнопка" },
+  { type: "tags", label: "Теги для пошуку" },
+  { type: "ad", label: "Позначка «Реклама»" },
+];
+function papi(path, opts = {}) {
+  opts.headers = Object.assign({ "X-Init-Data": INIT }, SESS ? { "X-Session": SESS } : {}, opts.headers || {});
+  return fetch(path, opts).then(async r => { const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || ("Помилка " + r.status)); return d; });
+}
+const pjson = (path, method, body) => papi(path, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+function linkText(t) {
+  return esc(t).replace(/(https?:\/\/[^\s<]+)/g, u => `<a href="${u}">${u}</a>`).replace(/(^|\s)@([A-Za-z0-9_]{4,32})/g, (m, s, h) => `${s}<a href="https://t.me/${h}">@${h}</a>`);
+}
+const pTitle = p => (p.blocks || []).find(b => b.type === "title" && b.value)?.value || "";
+function pHay(p) {
+  return norm((p.blocks || []).map(b => b.type === "button" ? b.value?.text : Array.isArray(b.value) ? b.value.join(" ") : typeof b.value === "string" && b.type !== "image" ? b.value : "").join(" "));
+}
+function setOwner(v) {
+  pOwner = !!v;
+  document.body.classList.toggle("is-admin", pOwner);
+  $("#padmin").style.display = pOwner ? "flex" : "none";
+  $("#aadmin").style.display = pOwner ? "flex" : "none";
+  if (!pOwner) document.body.classList.remove("plans-edit");
+  renderPlans();
+}
+async function loadPartners(force) {
+  if (pLoaded && !force) return renderPartners();
+  try { PARTNERS = (await papi("api/partners")).items || []; pLoaded = true; } catch (e) { PARTNERS = []; }
+  renderPartners();
+}
+function blockHtml(b, terms, isFirstImage) {
+  const v = b.value;
+  if (b.type === "image") return v && !isFirstImage ? `<div class="pimg2"><img src="${esc(v)}" alt="" loading="lazy"></div>` : "";
+  if (b.type === "text") return v ? `<div class="ptext">${terms.length ? hl(v, terms) : linkText(v)}</div>` : "";
+  if (b.type === "list") {
+    const items = String(v || "").split("\n").map(s => s.replace(/^[\s•\-–✦*]+/, "").trim()).filter(Boolean);
+    return items.length ? `<div>${b.label && b.label !== "Список" ? `<div class="plabel">${esc(b.label)}</div>` : ""}<ul class="plist">${items.map(i => `<li>${hl(i, terms)}</li>`).join("")}</ul></div>` : "";
+  }
+  if (b.type === "price") return v ? `<div class="pprice">${hl(v, terms)}</div>` : "";
+  if (b.type === "tags") return (v || []).length ? `<div class="tags">${v.map(t => `<span class="tag">${hl(t, terms)}</span>`).join("")}</div>` : "";
+  if (b.type === "button") return v?.link ? `<div class="pacts"><a class="btn gold" href="${esc(v.link)}">${esc(v.text || "Детальніше")}</a></div>` : "";
+  return "";
+}
+function cardHtml(p, i, terms) {
+  const blocks = p.blocks || [];
+  const firstImg = blocks.find(b => b.type === "image" && b.value);
+  const ad = blocks.some(b => b.type === "ad" && b.value);
+  const body = blocks.filter(b => b.type !== "title" && b.type !== "ad").map(b => blockHtml(b, terms, b === firstImg)).join("");
+  return `<article class="pcard">
+      ${firstImg ? `<div class="pimg"><img src="${esc(firstImg.value)}" alt="" loading="lazy"></div>` : ""}
+      <div class="pbody"><h3 class="serif">${hl(pTitle(p), terms)} ${ad ? `<span class="adlabel">Реклама</span>` : ""}</h3>${body}</div>
+      ${pOwner ? `<div class="powner">
+        <button class="btn ghost sm" data-pmove="${p.id}" data-dir="up" ${i === 0 ? "disabled" : ""}>↑</button>
+        <button class="btn ghost sm" data-pmove="${p.id}" data-dir="down" ${i === PARTNERS.length - 1 ? "disabled" : ""}>↓</button>
+        <button class="btn ghost sm" data-pedit="${p.id}">Редагувати</button>
+        <button class="btn ghost sm" data-pdel="${p.id}">Видалити</button></div>` : ""}
+    </article>`;
+}
+function renderPartners() {
+  const q = $("#pq").value.trim();
+  $("#pclear").style.display = q ? "block" : "none";
+  const terms = q ? expand(q) : [];
+  const list = PARTNERS.map((p, i) => ({ p, i, hay: pHay(p) })).filter(x => terms.every(v => v.some(t => x.hay.includes(t))));
+  $("#pcount").textContent = q ? `Знайдено: ${list.length} з ${PARTNERS.length}` : (PARTNERS.length ? `Партнерів: ${PARTNERS.length}` : "");
+  if (!PARTNERS.length) {
+    $("#pgrid").innerHTML = `<div class="pempty" style="grid-column:1/-1"><b style="display:block;color:var(--text);font-size:18px;margin-bottom:6px">Скоро тут з'являться партнери ✦</b>${pOwner ? "Натисни «Додати партнера», щоб створити першу картку." : ""}</div>`;
+    return;
+  }
+  $("#pgrid").innerHTML = list.length ? list.map(x => cardHtml(x.p, x.i, terms)).join("")
+    : `<div class="pempty" style="grid-column:1/-1">Нічого не знайшли за запитом «${esc(q)}»</div>`;
+}
+function openSheet(title, html) {
+  $("#ptitle-h").textContent = title;
+  $("#pf-body").innerHTML = html;
+  $("#pmodal").classList.add("on"); document.body.style.overflow = "hidden";
+  $("#pmodal .sheet").scrollTop = 0;
+}
+function closeSheet() { $("#pmodal").classList.remove("on"); document.body.style.overflow = ""; pMode = null; }
+function emptyValue(type) { return type === "button" ? { text: "", link: "" } : type === "tags" ? [] : type === "ad" ? false : ""; }
+function openPartnerForm(p) {
+  pMode = "partner"; pEdit = p ? p.id : null;
+  const source = p ? p.blocks : PARTNER_FIELDS.map(b => ({ ...b, value: emptyValue(b.type) }));
+  pForm = source.map(b => ({ type: b.type, label: b.label, value: JSON.parse(JSON.stringify(b.value ?? "")) }));
+  openSheet(p ? "Редагувати партнера" : "Новий партнер", drawForm());
+}
+function drawForm() { return pForm.map((b, i) => fieldHtml(b, i)).join(""); }
+function fieldHtml(b, i) {
+  const lab = `<label>${esc(b.label)}</label>`;
+  const v = b.value, ph = esc(b.ph || KINDS[b.type]?.hint || "");
+  if (b.type === "title" || b.type === "price") return lab + `<input type="text" data-f="${i}" maxlength="${b.max || 120}" value="${esc(v)}" placeholder="${ph}">`;
+  if (b.type === "text" || b.type === "list") return lab + `<textarea data-f="${i}" maxlength="6000" placeholder="${ph}">${esc(v)}</textarea>`;
+  if (b.type === "tags") return lab + `<input type="text" data-f="${i}" maxlength="600" value="${esc((v || []).join(", "))}" placeholder="${ph}">`;
+  if (b.type === "button") return lab + `<input type="text" data-f="${i}" data-k="text" maxlength="40" value="${esc(v?.text || "")}" placeholder="Текст кнопки, напр. Написати">
+      <input type="text" data-f="${i}" data-k="link" maxlength="500" value="${esc(v?.link || "")}" placeholder="@нік або https://…" style="margin-top:8px">`;
+  if (b.type === "ad") return `<label class="check"><input type="checkbox" data-f="${i}" ${v ? "checked" : ""}> ${esc(b.label)}</label>`;
+  if (b.type === "image") return lab + `<div class="imgpick" data-img="${i}">${v ? `<img src="${esc(v)}" alt="">` : ""}<span>${v ? "Натисни, щоб замінити фото" : "Натисни, щоб завантажити фото"}</span></div>
+      ${v ? `<button class="btn ghost sm" data-imgdel="${i}" style="margin-top:8px">Прибрати фото</button>` : ""}`;
+  return "";
+}
+function collectForm() {
+  $$("#pf-body [data-f]").forEach(el => {
+    const b = pForm[+el.dataset.f];
+    if (b.type === "button") b.value[el.dataset.k] = el.value;
+    else if (b.type === "ad") b.value = el.checked;
+    else if (b.type === "tags") b.value = el.value.split(",").map(s => s.trim()).filter(Boolean);
+    else b.value = el.value;
+  });
+}
+function redrawForm() {
+  const scroll = $("#pmodal .sheet").scrollTop;
+  $("#pf-body").innerHTML = drawForm();
+  $("#pmodal .sheet").scrollTop = scroll;
+}
+
+function plainAuthors() { return AUTH_RAW.map(a => JSON.parse(JSON.stringify(a))); }
+function openAuthorForm(index) {
+  pMode = "author"; aEdit = index;
+  const a = index >= 0 ? AUTH_RAW[index] : { name: "", handle: "", img: "", headline: "", about: [], sections: [], tags: [], badges: [] };
+  pForm = [
+    { key: "name", type: "title", label: "Ім'я", value: a.name || "", ph: "Ім'я або назва", max: 80 },
+    { key: "handle", type: "price", label: "Нік у Telegram", value: a.handle ? "@" + a.handle : "", ph: "@username", max: 41 },
+    { key: "img", type: "image", label: "Фото (необов'язково — інакше будуть ініціали)", value: a.img || "" },
+    { key: "headline", type: "price", label: "Коротко (під ім'ям)", value: a.headline || "", ph: "Напр.: Курсові, дипломні, магістерські", max: 300 },
+    { key: "about", type: "text", label: "Про автора (абзаци — через порожній рядок)", value: (a.about || []).join("\n\n"), ph: "Розкажи про автора, умови, досвід…" },
+    { key: "sections", type: "text", label: "Розділи (необов'язково): блоки через порожній рядок, перший рядок блоку — заголовок", value: (a.sections || []).map(s => `${s.title}\n${s.text}`).join("\n\n"), ph: "📄 Гуманітарні науки\nРеферати, есе, курсові…" },
+    { key: "tags", type: "tags", label: "Предмети й теги (через кому) — по них фільтри й пошук", value: a.tags || [], ph: "Курсові, Право, Англійська" },
+    { key: "badges", type: "tags", label: "Плашки (через кому)", value: a.badges || [], ph: "Без передплати, 8 років досвіду" },
+  ];
+  openSheet(index >= 0 ? "Редагувати автора" : "Новий автор", drawForm());
+}
+function authorFromForm() {
+  const f = Object.fromEntries(pForm.map(b => [b.key, b.value]));
+  return {
+    name: String(f.name).trim(), handle: String(f.handle).trim().replace(/^@/, "").replace(/^https?:\/\/t\.me\//, ""),
+    img: f.img || "", headline: String(f.headline).trim(),
+    about: String(f.about).split(/\n\s*\n/).map(s => s.trim()).filter(Boolean),
+    sections: String(f.sections).split(/\n\s*\n/).map(s => s.trim()).filter(Boolean).map(s => { const [t, ...r] = s.split("\n"); return { title: t.trim(), text: r.join("\n").trim() }; }),
+    tags: f.tags, badges: f.badges,
+  };
+}
+async function saveAuthors(list, action) {
+  const r = await pjson("api/authors", "POST", { items: list, action });
+  setAuthors(r.items); render();
+  try { tg?.HapticFeedback?.notificationOccurred("success"); } catch (e) {}
+}
+async function loadAuthors() {
+  try { const r = await papi("api/authors"); if (Array.isArray(r.items)) { setAuthors(r.items); render(); } } catch (e) {}
+}
+
+$("#pq").addEventListener("input", renderPartners);
+$("#pclear").onclick = (e) => { e.preventDefault(); $("#pq").value = ""; renderPartners(); };
+$("#padd").onclick = () => openPartnerForm(null);
+$("#aadd").onclick = () => openAuthorForm(-1);
+$("#pf-cancel").onclick = closeSheet;
+$("#pmodal").addEventListener("click", (e) => { if (e.target.id === "pmodal") closeSheet(); });
+$("#pf-file").onchange = async () => {
+  const f = $("#pf-file").files[0]; if (!f || pImgIdx < 0) return;
+  const box = $(`#pf-body [data-img="${pImgIdx}"] span`); if (box) box.textContent = "Завантажую…";
+  const fd = new FormData(); fd.append("file", f);
+  collectForm();
+  try { const r = await papi("api/partners/upload", { method: "POST", body: fd }); pForm[pImgIdx].value = r.url; }
+  catch (e) { alert(e.message); }
+  $("#pf-file").value = "";
+  redrawForm();
+};
+$("#pf-save").onclick = async () => {
+  $("#pf-save").disabled = true;
+  try {
+    collectForm();
+    if (pMode === "partner") {
+      if (!pForm.some(b => b.type === "title" && String(b.value).trim())) throw new Error("Заповни назву партнера");
+      await pjson("api/partners", "POST", { id: pEdit, blocks: pForm });
+      closeSheet(); try { tg?.HapticFeedback?.notificationOccurred("success"); } catch (e) {}
+      await loadPartners(true);
+    } else if (pMode === "author") {
+      const a = authorFromForm();
+      if (!a.name) throw new Error("Вкажи ім'я автора");
+      if (!/^[A-Za-z0-9_]{3,40}$/.test(a.handle)) throw new Error("Нік у Telegram — латиниця, цифри й _, напр. @username");
+      const list = plainAuthors();
+      if (aEdit >= 0) list[aEdit] = a; else list.push(a);
+      await saveAuthors(list, aEdit >= 0 ? "edit" : "add");
+      closeSheet();
+    }
+  } catch (e) { alert(e.message); }
+  $("#pf-save").disabled = false;
+};
+document.addEventListener("click", async (e) => {
+  const t = e.target;
+  const img = t.closest("[data-img]");
+  if (img) { pImgIdx = +img.dataset.img; return $("#pf-file").click(); }
+  const imgdel = t.closest("[data-imgdel]");
+  if (imgdel) { e.preventDefault(); collectForm(); pForm[+imgdel.dataset.imgdel].value = ""; return redrawForm(); }
+  const ae = t.closest("[data-aedit]");
+  if (ae) return openAuthorForm(+ae.dataset.aedit);
+  const ad = t.closest("[data-adel]");
+  if (ad) {
+    const i = +ad.dataset.adel;
+    if (!confirm(`Видалити картку «${AUTH_RAW[i]?.name}»?`)) return;
+    const list = plainAuthors(); list.splice(i, 1);
+    try { await saveAuthors(list, "delete"); } catch (err) { alert(err.message); }
+    return;
+  }
+  const am = t.closest("[data-amove]");
+  if (am) {
+    const i = +am.dataset.amove, j = i + +am.dataset.dir;
+    const list = plainAuthors(); if (j < 0 || j >= list.length) return;
+    [list[i], list[j]] = [list[j], list[i]];
+    try { await saveAuthors(list, "move"); } catch (err) { alert(err.message); }
+    return;
+  }
+  const ed = t.closest("[data-pedit]");
+  if (ed) return openPartnerForm(PARTNERS.find(p => p.id === ed.dataset.pedit));
+  const del = t.closest("[data-pdel]");
+  if (del) {
+    const p = PARTNERS.find(x => x.id === del.dataset.pdel);
+    if (!confirm(`Видалити «${pTitle(p) || "партнера"}»?`)) return;
+    try { await papi("api/partners/" + del.dataset.pdel, { method: "DELETE" }); await loadPartners(true); } catch (err) { alert(err.message); }
+    return;
+  }
+  const mv = t.closest("[data-pmove]");
+  if (mv) {
+    try { await pjson("api/partners/move", "POST", { id: mv.dataset.pmove, dir: mv.dataset.dir }); await loadPartners(true); } catch (err) { alert(err.message); }
+  }
+});
+async function checkOwner() {
+  if (INIT || SESS) {
+    try {
+      const me = await papi("api/partners/me");
+      setOwner(me.owner); adminName = me.name || "";
+      if (!me.owner && SESS) { SESS = ""; try { localStorage.removeItem("aux_admin"); } catch (e) {} }
+    } catch (e) { setOwner(false); }
+  }
+  drawAdminEntry();
+  render(); if (pLoaded) renderPartners();
+}
+function drawAdminEntry() {
+  $("#admin-entry").innerHTML = pOwner && SESS
+    ? `👑 Ви увійшли як адмін${adminName ? ` · <span class="who">${esc(adminName)}</span>` : ""} · <button id="logout-btn" type="button">Вийти</button>`
+    : "";
+}
+async function redeemLogin() {
+  const code = params.get("login");
+  if (!code) return;
+  params.delete("login");
+  history.replaceState(null, "", (params.toString() ? "?" + params : location.pathname) + location.hash);
+  try {
+    const r = await pjson("api/login/redeem", "POST", { code });
+    SESS = r.token; adminName = r.name || "";
+    try { localStorage.setItem("aux_admin", SESS); } catch (e) {}
+    toast("✅ Ви увійшли як адмін");
+  } catch (e) { toast("⚠️ " + e.message, 6000); }
+}
+function toast(text, ms = 3500) {
+  const el = document.createElement("div");
+  el.className = "toast"; el.textContent = text;
+  document.body.appendChild(el);
+  requestAnimationFrame(() => el.classList.add("on"));
+  setTimeout(() => { el.classList.remove("on"); setTimeout(() => el.remove(), 400); }, ms);
+}
+async function doLogout() {
+  try { await papi("api/logout", { method: "POST" }); } catch (e) {}
+  SESS = ""; adminName = "";
+  try { localStorage.removeItem("aux_admin"); } catch (e) {}
+  setOwner(false); drawAdminEntry(); render(); if (pLoaded) renderPartners();
+}
+document.addEventListener("click", (e) => {
+  if (e.target.closest("#logout-btn")) { e.preventDefault(); if (confirm("Вийти з режиму адміна на цьому пристрої?")) doLogout(); }
+});
+
+const params = new URLSearchParams(location.search);
+const hashPage = () => (location.hash.slice(1).split(/[#&=?]/)[0]) || "authors";
+const START_PAGE = params.get("tab") || (tg?.initDataUnsafe?.start_param || "").replace("home", "") || hashPage();
+if (params.get("q")) $("#q").value = params.get("q");
+if (params.get("tag")) activeTags = new Set(params.get("tag").split(",").filter(Boolean));
+const TRACK = (() => {
+  const queue = [], started = Date.now();
+  let vid = "";
+  try { vid = localStorage.getItem("aux_vid") || ""; if (!vid) { vid = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("aux_vid", vid); } }
+  catch (e) { vid = "nostore-" + Math.random().toString(36).slice(2); }
+  const sid = Math.random().toString(36).slice(2) + Date.now().toString(36);
+  const src = INIT ? "miniapp" : "site";
+  function flush() {
+    if (!queue.length) return;
+    const body = JSON.stringify({ vid, sid, src, init: INIT, sess: SESS, events: queue.splice(0, 25) });
+    if (!(navigator.sendBeacon && navigator.sendBeacon("api/t", body))) fetch("api/t", { method: "POST", body, keepalive: true }).catch(() => {});
+    if (queue.length) flush();
+  }
+  setInterval(flush, 2500);
+  addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") { queue.push({ event: "leave", extra: { sec: Math.round((Date.now() - started) / 1000) } }); flush(); }
+  });
+  const ua = navigator.userAgent;
+  const device = /iPhone|iPad|iPod/.test(ua) ? "iOS" : /Android/.test(ua) ? "Android" : /Windows|Macintosh|Linux|CrOS/.test(ua) ? "Компʼютер" : "Інше";
+  queue.push({ event: "visit", target: START_PAGE, extra: {
+    device, platform: tg?.platform || "", ref: document.referrer || "", lang: navigator.language || "", w: screen.width,
+    utm: params.get("utm_source") || params.get("from") || "", start: tg?.initDataUnsafe?.start_param || "", q: params.get("q") || "" } });
+  return (event, target = "", extra = {}) => queue.push({ event, target: String(target).slice(0, 200), extra });
+})();
+let trackSearchTimer;
+$("#q").addEventListener("input", () => {
+  clearTimeout(trackSearchTimer);
+  trackSearchTimer = setTimeout(() => { const q = $("#q").value.trim(); if (q.length >= 2) TRACK("search", q, { found: String($$("#grid .card").length), where: "authors" }); }, 1500);
+});
+let trackPSearchTimer;
+$("#pq").addEventListener("input", () => {
+  clearTimeout(trackPSearchTimer);
+  trackPSearchTimer = setTimeout(() => { const q = $("#pq").value.trim(); if (q.length >= 2) TRACK("search", q, { found: String($$("#pgrid .pcard").length), where: "partners" }); }, 1500);
+});
+document.addEventListener("click", (e) => {
+  const t = e.target;
+  const chip = t.closest("[data-chip], .card [data-tag]");
+  if (chip) { const v = chip.dataset.chip || chip.dataset.tag; setTimeout(() => { if (activeTags.has(v)) TRACK("filter", v); }, 0); return; }
+  if (t.closest("#fclear")) return TRACK("click", "Очистити фільтри");
+  const more = t.closest(".card .more");
+  if (more) { const a = AUTH_RAW[+more.closest(".card").dataset.i]; if (more.closest(".card").classList.contains("open")) return; return TRACK("more", a ? "@" + a.handle : ""); }
+  const link = t.closest("a[href]");
+  if (!link) return;
+  const href = link.getAttribute("href") || "", label = ((link.querySelector(".long") || link).textContent || "").replace(/\s+/g, " ").trim().slice(0, 60);
+  const card = link.closest(".card"), pcard = link.closest(".pcard");
+  if (card) { const a = AUTH_RAW[+card.dataset.i]; return TRACK("write", a ? "@" + a.handle : href, { how: link.classList.contains("h") ? "нік" : "кнопка" }); }
+  if (pcard) return TRACK("partner", pcard.querySelector("h3")?.childNodes[0]?.textContent.trim() || href, { label, href });
+  if (link.dataset.go || href.startsWith("#")) return;
+  if (/^https?:|^tg:/.test(href)) return TRACK("click", `${label || href}`, { href, place: link.closest("header") ? "шапка" : link.closest("footer") ? "футер" : link.closest("section")?.id || "" });
+}, true);
+window.AUXTRACK = TRACK;
+fillStatic();
+render();
+loadAuthors();
+redeemLogin().then(checkOwner);
+go(START_PAGE, !!params.get("tab"));
+loadSettings();
+countUp();
+addEventListener("hashchange", () => go(hashPage(), false));
+</script>
+</body>
+</html>

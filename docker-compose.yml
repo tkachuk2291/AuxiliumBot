@@ -1,0 +1,14 @@
+services:
+  auxbot:
+    build: .
+    container_name: auxbot
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8096:8080"
+    volumes:
+      - ${DATA_PATH:-./data}:/app/data
+      - ${ACCESS_DIR:-./access}:/access:ro
+    environment:
+      BOT_TOKEN: ${BOT_TOKEN:-}
+      ALLOWED_IDS: ${ALLOWED_IDS:-}
+      WEBAPP_URL: ${WEBAPP_URL:-}

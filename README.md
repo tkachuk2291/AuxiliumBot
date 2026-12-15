@@ -2,6 +2,13 @@
 
 Website and Telegram Mini App for **Auxilium**, a student mutual-help community: a catalogue of verified authors of student works, membership packages for authors, partners and chat rules. One page works as a regular website and as a Mini App inside Telegram (@Auxilium_Helpers_bot). Admins edit everything right on the page, no code changes needed.
 
+## Live
+
+- 🌐 Website: **https://server.tail637fbe.ts.net:8443/auxilium/**
+- 🤖 Telegram bot / Mini App: **[@Auxilium_Helpers_bot](https://t.me/Auxilium_Helpers_bot)**
+
+Both are the real, working community site — open to everyone, no sign-up. The admin editing tools are visible only to the community's admins.
+
 ## What it does
 
 **For students**

@@ -4,6 +4,22 @@
 співпраця й реклама, правила чату. Один і той самий `static/index.html` — Mini App у Telegram і звичайний сайт
 `https://server.tail637fbe.ts.net:8443/auxilium/` (Funnel `/auxilium` → `127.0.0.1:8096`).
 
+## Архітектура з 2026-12-16: Django + DRF + React (власник: «в дальнейшем собирай проекты именно на этой связке»)
+- Старий aiohttp-процес (bot.py/partners.py/stats.py/emoji.py + static/index.html) замінено. Що куди переїхало:
+  partners.py → backend/community/services.py (валідація, дефолти, initData, сесії, коди входу) + views.py (DRF, ТІ САМІ шляхи /api/...);
+  JSON-файли data/*.json → моделі Author, Partner, SiteSettings, AdminSession, LoginCode, GroupMenu, Emoji; stats.db → модель Event (таблиця `events`);
+  bot.py → community/bot.py, запуск `python manage.py runbot` (контейнер `auxbot`, той самий образ); emoji.py → community/emoji_lib.py;
+  static/index.html → frontend/ (React 19 + Vite, base /auxilium/), стилі перенесені 1:1, скриншоти старої і нової версії збігаються.
+- Зміна меню бота на сайті збільшує SiteSettings.menu_version → бот раз на 3 с це бачить і робить refresh_menus (замість ON_SETTINGS).
+  Повідомлення «✅ Вхід виконано» шле Django напряму через Bot API (community/telegram.py), кнопка «Завершити сесію» обробляється ботом.
+- Контейнери: auxilium-api (gunicorn, healthcheck), auxbot (runbot, стартує після healthy api), auxilium-web (nginx на 127.0.0.1:8096: React,
+  /api і /admin → api, /uploads і /emoji з DATA_PATH, /static — статика Django admin). Swagger: /auxilium/api/docs/, Django admin: /auxilium/admin/ (user anton,
+  пароль у ~/stacks/auxilium/stack.env).
+- Дані: ~/stacks/auxilium/data (db.sqlite3 у WAL, uploads/, emoji/). Перенесено командою `manage.py import_legacy <стара data>` 2026-12-16
+  (10 авторів, 1 партнер, 1 сесія, 112 емодзі, 595 подій). Стара тека ~/stacks/auxbot/data лишилась як резерв, старий образ — `auxbot-legacy:2026-12-16`.
+- Статистика для AdminBot: AuxPlugin виконує в `auxbot` django.setup() + community.stats.summary() (той самий формат JSON).
+- Тести: `cd backend && python manage.py test community` (12 тестів: initData, права, автори, налаштування, партнери, вхід, сесії, статистика, upload).
+
 ## Джерела контенту (2026-12-11)
 - Автори: https://telegra.ph/Professionalnaya-pomoshch-dlya-vas-ot-Auxiium-09-25 (порядок збережено, 10 авторів).
 - Правила: https://telegra.ph/Pravila-i-reklama-Auxilium-10-04 ; реклама: https://telegra.ph/Reklamn%D1%96-poslugi-09-06
@@ -53,6 +69,8 @@
   з `?q=`; aiohttp віддає `static/` на :8080. JSON-логи (`bot: auxbot`).
 
 ## Деплой
+- З 2026-12-16: `cd ~/AuxiliumBot && docker compose -p auxilium --env-file ~/stacks/auxilium/stack.env up -d --build` (токен і секрети в stack.env, 600).
+  Нижче — історичні нотатки старої версії; шляхи partners.py/static/... тепер у backend/community і frontend/src.
 - `docker compose -p auxbot --project-directory ~/AuxiliumBot -f ~/AuxiliumBot/docker-compose.yml --env-file ~/stacks/auxbot/stack.env up -d --build`
   (токен у `~/stacks/auxbot/stack.env`, 600). У `~/AdminBot/bots.json` (моніторинг).
 - Скріншоти для перевірки дизайну: playwright у job tmp (390×844 і 1440×900).

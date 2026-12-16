@@ -1,6 +1,6 @@
 # AuxiliumBot
 
-Website and Telegram Mini App for **Auxilium**, a student mutual-help community: a catalogue of verified authors of student works, membership packages for authors, partners and chat rules. One page works as a regular website and as a Mini App inside Telegram (@Auxilium_Helpers_bot). Admins edit everything right on the page, no code changes needed.
+Website and Telegram Mini App on **Django + DRF + React** for **Auxilium**, a student mutual-help community: a catalogue of verified authors of student works, membership packages for authors, partners and chat rules. One page works as a regular website and as a Mini App inside Telegram (@Auxilium_Helpers_bot). Admins edit everything right on the page, no code changes needed.
 
 ## Live
 
@@ -30,24 +30,29 @@ Both are the real, working community site — open to everyone, no sign-up. The 
 ## How it works
 
 ```
-Telegram bot (aiogram)  ─┐
-                         ├─ one process: aiohttp serves static/index.html and the JSON API
-Website / Mini App  ─────┘
-Admin edits → POST /api/... (Telegram initData or a site session) → data/*.json
+                      ┌─ Nginx (auxilium-web) ── React build: site + Mini App
+browser / Mini App ───┤        ├── /api/*   ─┐
+                      │        ├── /admin/* ─┼─► gunicorn + Django / DRF (auxilium-api) ─► SQLite (WAL)
+                      │        └── /uploads, /emoji (photos, animated emoji)        ▲
+Telegram ─────────────┴─► aiogram bot = `manage.py runbot` (auxbot) ── Django ORM ──┘
 ```
 
-- Content starts from `static/data.js`; after the first admin edit it lives in `data/` (authors, partners, packages, menu).
-- Admin rights are checked on every request: a Telegram `initData` signature in the Mini App or a session token on the website.
+- **Backend — Django + Django REST Framework** (`backend/`, app `community`): models for authors, partners, packages and bot menu settings, admin sessions, one-time login codes, analytics events, group menus and the emoji library. All writes are admin-only.
+- **Auth** — a custom DRF authentication class checks the Telegram Mini App `initData` HMAC signature (header `X-Init-Data`) or a 30-day site session (`X-Session`), issued from a one-time link the bot sends to admins. Admin list = `ALLOWED_IDS` + the access file managed in the owner's admin bot.
+- **Bot** — aiogram 3 runs as a Django management command in its own container on the same database. When an admin saves the menu on the site, the bot sees the new menu version and edits the menu messages in all groups in place.
+- **Frontend — React 19 + Vite** (`frontend/`): the whole site/Mini App with search (Ukrainian/Russian normalisation, synonyms, word stems, highlight), subject filters, editors for authors, partners, packages and the bot menu with animated premium-emoji (Lottie) previews.
+- **API docs** — OpenAPI schema and Swagger UI by drf-spectacular: `/auxilium/api/docs/`. Django admin: `/auxilium/admin/`.
+- **Analytics** — the page sends batched beacons to `/api/t` (no IP stored, rate-limited); `manage.py stats_summary` prints the report used by the owner's admin bot.
 
 ## Stack
 
-Python 3.12, aiogram 3, aiohttp, SQLite (statistics), vanilla JS (no framework), Lottie for emoji previews, Docker Compose.
+Python 3.13, Django 5.2, Django REST Framework, drf-spectacular, aiogram 3, gunicorn, SQLite · React 19, Vite · Nginx, Docker Compose.
 
 ## Quick start
 
 1. Create a bot with [@BotFather](https://t.me/BotFather) and copy the config:
    ```bash
-   cp .env.example stack.env      # fill in BOT_TOKEN and your Telegram id in ALLOWED_IDS
+   cp .env.example stack.env      # BOT_TOKEN, your Telegram id in ALLOWED_IDS, a Django secret key
    ```
 2. Publish port `8096` over HTTPS, for example `tailscale funnel --bg --https=8443 --set-path /auxilium http://127.0.0.1:8096`, and put the address into `WEBAPP_URL`.
 3. Start:
@@ -65,15 +70,38 @@ Open the bot, press **/start**, then open the Mini App: as the owner you see the
 | `BOT_TOKEN` | — | Telegram bot token |
 | `ALLOWED_IDS` | — | Owner ids: always admins |
 | `WEBAPP_URL` | — | HTTPS address of the site |
-| `DATA_PATH` | `./data` | Editable data, uploads and statistics |
+| `DJANGO_SECRET_KEY` | — | Django secret key |
+| `PUBLIC_HOST` / `PUBLIC_ORIGIN` | — | Public host name and origin (allowed hosts, CSRF for the Django admin) |
+| `SCRIPT_NAME` | `/auxilium` | URL prefix the site is published under |
+| `DATA_PATH` | `./data` | Database, uploaded photos and emoji |
 | `ACCESS_DIR` | `./access` | `AuxiliumBot.json` with extra admins: `{"allowed": [123456789]}` |
+| `WEB_PORT` | `8096` | Local port of Nginx |
+| `DJANGO_SUPERUSER_*` | — | Optional Django admin account created on start |
 
 ## Project layout
 
 ```
-bot.py          Telegram bot: /start menu, group menu, search from chat, admin login, web server
-partners.py     JSON API: authors, partners, packages, menu settings, sessions, uploads
-emoji.py        animated emoji library for button icons
-stats.py        visit statistics in SQLite
-static/         index.html (site + Mini App), data.js (initial content), img/
+backend/
+  config/                   Django settings and URLs
+  community/
+    models.py               authors, partners, settings, sessions, login codes, events, menus, emoji
+    services.py             validation, defaults, Telegram initData check, sessions and login codes
+    auth.py                 DRF authentication (initData / session) and admin permission
+    views.py, urls.py       REST API (same paths the page uses: /api/authors, /api/partners, …)
+    serializers.py          OpenAPI schema of every request and response
+    stats.py                analytics beacons and the summary report
+    bot.py, emoji_lib.py    Telegram bot and the animated emoji library
+    management/commands/    runbot, stats_summary, import_legacy
+    tests.py                API tests: auth, validation, ordering, login flow, analytics
+frontend/
+  src/App.jsx               routing between tabs, admin state, modals
+  src/components/           Authors, Services, Partners, Rules, editors (Sheets), emoji
+  src/lib/                  API client, Telegram helpers, search, analytics
+compose.yml                 api + bot + web
+```
+
+## Tests
+
+```bash
+cd backend && python manage.py test community
 ```

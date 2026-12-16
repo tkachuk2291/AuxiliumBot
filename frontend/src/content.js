@@ -1,4 +1,4 @@
-window.AUX = {
+export const D = {
   brand: "Auxilium",
   tagline: "Спільнота взаємодопомоги",
   channel: "https://t.me/auxik_doc19",

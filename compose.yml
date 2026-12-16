@@ -1,0 +1,56 @@
+x-backend: &backend
+  build: ./backend
+  image: auxilium-backend
+  restart: unless-stopped
+  environment:
+    DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?set DJANGO_SECRET_KEY}
+    DJANGO_ALLOWED_HOSTS: ${PUBLIC_HOST:-localhost},localhost,127.0.0.1,api
+    DJANGO_CSRF_TRUSTED_ORIGINS: ${PUBLIC_ORIGIN:-}
+    DJANGO_SCRIPT_NAME: ${SCRIPT_NAME:-/auxilium}
+    DJANGO_STATIC_ROOT: /static
+    DJANGO_SUPERUSER_USERNAME: ${DJANGO_SUPERUSER_USERNAME:-}
+    DJANGO_SUPERUSER_EMAIL: ${DJANGO_SUPERUSER_EMAIL:-}
+    DJANGO_SUPERUSER_PASSWORD: ${DJANGO_SUPERUSER_PASSWORD:-}
+    DATA_DIR: /data
+    BOT_TOKEN: ${BOT_TOKEN:-}
+    ALLOWED_IDS: ${ALLOWED_IDS:-}
+    ACCESS_FILE: /access/AuxiliumBot.json
+    WEBAPP_URL: ${WEBAPP_URL:-}
+  volumes:
+    - ${DATA_PATH:-./data}:/data
+    - ${ACCESS_DIR:-./access}:/access:ro
+    - static:/static
+
+services:
+  api:
+    <<: *backend
+    container_name: auxilium-api
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/settings', timeout=5)"]
+      interval: 10s
+      timeout: 6s
+      retries: 12
+      start_period: 15s
+
+  bot:
+    <<: *backend
+    container_name: auxbot
+    command: ["python", "manage.py", "runbot"]
+    depends_on:
+      api:
+        condition: service_healthy
+
+  web:
+    build: ./frontend
+    container_name: auxilium-web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8096}:80"
+    volumes:
+      - static:/static:ro
+      - ${DATA_PATH:-./data}:/data:ro
+
+volumes:
+  static:

@@ -12,3 +12,8 @@ access/
 .claude/
 .mcp.json
 .ignore
+
+node_modules/
+dist/
+staticfiles/
+*.sqlite3

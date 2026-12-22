@@ -18,7 +18,7 @@ DATA_DIR = Path(os.environ.get("DATA_DIR", BASE_DIR / "data"))
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "")
 ALLOWED_IDS = env_list("ALLOWED_IDS")
 ACCESS_FILE = Path(os.environ.get("ACCESS_FILE", "/access/AuxiliumBot.json"))
-WEBAPP_URL = os.environ.get("WEBAPP_URL", "https://server.tail637fbe.ts.net:8443/auxilium/")
+WEBAPP_URL = os.environ.get("WEBAPP_URL", "https://server.tail637fbe.ts.net/auxilium/")
 
 INSTALLED_APPS = [
     "django.contrib.admin",

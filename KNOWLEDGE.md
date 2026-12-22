@@ -2,7 +2,7 @@
 
 Бот @Auxilium_Helpers_bot + сайт/Mini App спільноти «Auxilium»: каталог перевірених авторів студентських робіт,
 співпраця й реклама, правила чату. Один і той самий `static/index.html` — Mini App у Telegram і звичайний сайт
-`https://server.tail637fbe.ts.net:8443/auxilium/` (Funnel `/auxilium` → `127.0.0.1:8096`).
+`https://server.tail637fbe.ts.net/auxilium/` (Funnel `/auxilium` → `127.0.0.1:8096`).
 
 ## Архітектура з 2026-12-16: Django + DRF + React (власник: «в дальнейшем собирай проекты именно на этой связке»)
 - Старий aiohttp-процес (bot.py/partners.py/stats.py/emoji.py + static/index.html) замінено. Що куди переїхало:
@@ -114,3 +114,5 @@
 - Старе меню (надіслане до відстеження) підхоплюється: адмін відповідає (Reply) на нього `/start-help` → бот не шле нове, а запамʼятовує це повідомлення і одразу редагує його (refresh_menus).
 - Головний Mini App увімкнено в BotFather (has_main_web_app=true, 2026-12-14). У групах кнопки, що ведуть на сайт (tab або url, що починається з APP_URL), перетворюються на `t.me/<bot>?startapp=<tab|home>` — Mini App у самому Telegram; ME.main_app оновлюється getMe при кожному /start-help і refresh_menus. У приваті — як просив власник — звичайні посилання на сайт. Відстежуване меню: група «Взаємодопомога студентів Auxilium» (-1001281325652).
 - УТОЧНЕННЯ власника: «відкривати сайт» = Mini App у Telegram, а не браузер. Тепер: приват — web_app кнопки (і «Показати результати»), група — t.me/<bot>?startapp=<tab>. Звичайні посилання лише для «Своє посилання»/група/бот.
+
+Public access goes through Funnel on port 443 only (`sudo tailscale funnel --bg --https=443 --set-path /auxilium http://127.0.0.1:8096`). Port 8443 is tailnet-only, so outsiders cannot open the Mini App there.

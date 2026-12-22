@@ -19,7 +19,7 @@ DEFAULT_TEXT = ("✦ <b>Auxilium</b> — спільнота взаємодопо
                 "Перевірені автори курсових, дипломних, рефератів, вищої математики, права, економіки, мов та IT. "
                 "Відкривай каталог, шукай за предметом чи ніком і пиши автору напряму 👇")
 DEFAULT_BUTTONS = [
-    {"text": "✦ Відкрити Auxilium", "kind": "url", "value": "https://server.tail637fbe.ts.net:8443/auxilium/", "same": False, "color": "primary"},
+    {"text": "✦ Відкрити Auxilium", "kind": "url", "value": "https://server.tail637fbe.ts.net/auxilium/", "same": False, "color": "primary"},
     {"text": "🎓 Автори", "kind": "tab", "value": "authors", "same": False},
     {"text": "🤝 Співпраця", "kind": "tab", "value": "services", "same": True},
     {"text": "💼 Партнери", "kind": "tab", "value": "partners", "same": False},

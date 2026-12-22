@@ -4,7 +4,7 @@ Website and Telegram Mini App on **Django + DRF + React** for **Auxilium**, a st
 
 ## Live
 
-- 🌐 Website: **https://server.tail637fbe.ts.net:8443/auxilium/**
+- 🌐 Website: **https://server.tail637fbe.ts.net/auxilium/**
 - 🤖 Telegram bot / Mini App: **[@Auxilium_Helpers_bot](https://t.me/Auxilium_Helpers_bot)**
 
 Both are the real, working community site — open to everyone, no sign-up. The admin editing tools are visible only to the community's admins.
@@ -54,7 +54,7 @@ Python 3.13, Django 5.2, Django REST Framework, drf-spectacular, aiogram 3, guni
    ```bash
    cp .env.example stack.env      # BOT_TOKEN, your Telegram id in ALLOWED_IDS, a Django secret key
    ```
-2. Publish port `8096` over HTTPS, for example `tailscale funnel --bg --https=8443 --set-path /auxilium http://127.0.0.1:8096`, and put the address into `WEBAPP_URL`.
+2. Publish port `8096` over HTTPS, for example `tailscale funnel --bg --https=443 --set-path /auxilium http://127.0.0.1:8096`, and put the address into `WEBAPP_URL`.
 3. Start:
    ```bash
    docker compose --env-file stack.env up -d --build

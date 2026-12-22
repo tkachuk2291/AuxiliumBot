@@ -115,4 +115,4 @@
 - Головний Mini App увімкнено в BotFather (has_main_web_app=true, 2026-12-14). У групах кнопки, що ведуть на сайт (tab або url, що починається з APP_URL), перетворюються на `t.me/<bot>?startapp=<tab|home>` — Mini App у самому Telegram; ME.main_app оновлюється getMe при кожному /start-help і refresh_menus. У приваті — як просив власник — звичайні посилання на сайт. Відстежуване меню: група «Взаємодопомога студентів Auxilium» (-1001281325652).
 - УТОЧНЕННЯ власника: «відкривати сайт» = Mini App у Telegram, а не браузер. Тепер: приват — web_app кнопки (і «Показати результати»), група — t.me/<bot>?startapp=<tab>. Звичайні посилання лише для «Своє посилання»/група/бот.
 
-Public access goes through Funnel on port 443 only (`sudo tailscale funnel --bg --https=443 --set-path /auxilium http://127.0.0.1:8096`). Port 8443 is tailnet-only, so outsiders cannot open the Mini App there.
+Public access goes through Funnel on port 443 only (`sudo tailscale funnel --bg --https=443 --set-path /auxilium http://127.0.0.1:8096`). Port 8443 is public too (old links still work there); never use `tailscale serve` on 443/8443, it drops Funnel for the whole port.
